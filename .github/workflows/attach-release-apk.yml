@@ -13,6 +13,10 @@ on:
         description: Release tag
         required: true
         default: v1.5.0
+      asset_name:
+        description: File name shown on the release
+        required: true
+        default: LUNA-1.5.0.apk
 
 permissions:
   contents: write
@@ -24,14 +28,23 @@ jobs:
       - name: Download APK
         env:
           APK_URL: ${{ inputs.apk_url }}
-        run: curl -fsSL -A "Mozilla/5.0" -o LUNA.apk "$APK_URL"
+          ASSET_NAME: ${{ inputs.asset_name }}
+        run: curl -fsSL -A "Mozilla/5.0" -o "$ASSET_NAME" "$APK_URL"
       - name: Verify checksum
         env:
           SHA256: ${{ inputs.sha256 }}
-        run: echo "$SHA256  LUNA.apk" | sha256sum -c -
+          ASSET_NAME: ${{ inputs.asset_name }}
+        run: echo "$SHA256  $ASSET_NAME" | sha256sum -c -
+      - name: Replace old asset name
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: gh release delete-asset "$TAG" LUNA.apk -y || true
       - name: Upload to release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ inputs.tag }}
-        run: gh release upload "$TAG" LUNA.apk --clobber
+          ASSET_NAME: ${{ inputs.asset_name }}
+        run: gh release upload "$TAG" "$ASSET_NAME" --clobber
