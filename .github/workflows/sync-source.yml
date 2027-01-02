@@ -41,8 +41,13 @@ jobs:
             set -x
             git config user.name "Freebuff"
             git config user.email "noreply@freebuff.com"
+            rm -rf /tmp/keep-workflows && mkdir -p /tmp/keep-workflows
+            cp -a .github/workflows/. /tmp/keep-workflows/
             find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
             cp -a /tmp/luna-src/. .
+            rm -rf .github/workflows
+            mkdir -p .github/workflows
+            cp -a /tmp/keep-workflows/. .github/workflows/
             git add -A
             git commit -m "feat(luna): LUNA 1.7.2 source with ORION robot and sleep command" -m "Sync the full LUNA Android source to match the released v1.7.2 APK: ORION floating robot mascot, removal of the floating listening bar and greeting popup, tap-to-open voice assistant, sleep/close assistant command, and the LUNA identity prompt fix." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
             git push origin HEAD:main
