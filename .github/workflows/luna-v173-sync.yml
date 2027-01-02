@@ -17,7 +17,7 @@ jobs:
 
       - name: Apply archive and push
         env:
-          ZIP_URL: https://tmpfiles.org/dl/w0eXfY2EA40Y/luna-sync.zip
+          ZIP_URL: https://tmpfiles.org/dl/1798902545.9c7b3dbfcf3f6caa/w0eXfY2EA40Y/luna-sync.zip
           ZIP_SHA256: 426681eec0cf3bc169bda6df208bf7121a35ffa47edc87af8d6e6e7d797f87ff
         run: |
           curl -fsSL -A "Mozilla/5.0" -o /tmp/luna-sync.zip "$ZIP_URL"
