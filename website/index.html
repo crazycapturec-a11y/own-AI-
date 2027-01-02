@@ -1,0 +1,966 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 | Copyright 2026 Peter Adel / AirPilot Contributors | https://github.com/0PeterAdel/airpilot -->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F6F2">
+  <meta name="description" content="Control your Android phone hands-free by voice. AirPilot is a free, open-source AI agent using your own Gemini Live, OpenRouter, Groq, or Ollama keys. 12.5 MB APK.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Peter Adel">
+  <meta name="application-name" content="AirPilot">
+  <link rel="canonical" href="https://0peteradel.github.io/airpilot/">
+  <link rel="alternate" hreflang="en" href="https://0peteradel.github.io/airpilot/">
+  <link rel="alternate" hreflang="ar" href="https://0peteradel.github.io/airpilot/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://0peteradel.github.io/airpilot/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AirPilot">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:url" content="https://0peteradel.github.io/airpilot/">
+  <meta property="og:title" content="AirPilot — Free Open-Source Android Voice &amp; Vision AI Agent">
+  <meta property="og:description" content="Control apps on your phone hands-free using your own free Gemini Live, OpenRouter, Groq, or Ollama keys. No proxy server, 12.5 MB APK, Apache 2.0.">
+  <meta property="og:image" content="https://0peteradel.github.io/airpilot/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AirPilot open-source Android voice and vision AI agent interface on Android 15">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AirPilot — Free Open-Source Android Voice &amp; Vision AI Agent">
+  <meta name="twitter:description" content="Speak to your phone. Keep your keys. Free Gemini Live &amp; OpenRouter, on-device memory, Arabic RTL, 12.5 MB universal APK.">
+  <meta name="twitter:image" content="https://0peteradel.github.io/airpilot/assets/og-image.png">
+  <meta name="twitter:image:alt" content="AirPilot open-source Android voice and vision AI agent interface on Android 15">
+
+  <title>AirPilot — Free Open-Source Android Voice &amp; Vision AI Agent</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="tokens.css?v=20261231">
+  <link rel="stylesheet" href="styles.css?v=20261231">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="app.js?v=20261231c" defer></script>
+  <!-- __AIRPILOT_ANALYTICS__ -->
+  <!-- __AIRPILOT_GSC__ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://0peteradel.github.io/airpilot/#website",
+        "name": "AirPilot",
+        "url": "https://0peteradel.github.io/airpilot/",
+        "inLanguage": ["en", "ar"]
+      },
+      {
+        "@type": ["SoftwareApplication", "MobileApplication"],
+        "@id": "https://0peteradel.github.io/airpilot/#app",
+        "name": "AirPilot",
+        "alternateName": ["AirPilot Android", "AirPilot AI Agent", "تطبيق AirPilot", "اير بايلوت"],
+        "description": "Control your Android phone hands-free by voice. AirPilot is a free, open-source AI agent using your own Gemini Live, OpenRouter, Groq, or Ollama keys.",
+        "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Voice Assistant",
+        "operatingSystem": "Android 11, Android 12, Android 13, Android 14, Android 15, Android 16",
+        "softwareVersion": "1.5.0",
+        "fileSize": "12.5MB",
+        "url": "https://0peteradel.github.io/airpilot/",
+        "downloadUrl": "https://github.com/0PeterAdel/airpilot/releases/latest/download/AirPilot.apk",
+        "installUrl": "https://0peteradel.github.io/airpilot/#install",
+        "releaseNotes": "https://github.com/0PeterAdel/airpilot/releases/tag/v1.5.0",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Peter Adel",
+          "url": "https://github.com/0PeterAdel"
+        },
+        "codeRepository": "https://github.com/0PeterAdel/airpilot",
+        "sameAs": [
+          "https://github.com/0PeterAdel/airpilot",
+          "https://airpilot.en.uptodown.com/android"
+        ],
+        "inLanguage": ["en", "ar"],
+        "image": "https://0peteradel.github.io/airpilot/assets/og-image.png",
+        "screenshot": [
+          "https://0peteradel.github.io/airpilot/assets/screen-welcome.webp",
+          "https://0peteradel.github.io/airpilot/assets/screen-providers.webp",
+          "https://0peteradel.github.io/airpilot/assets/screen-openrouter.webp",
+          "https://0peteradel.github.io/airpilot/assets/screen-live-models.webp",
+          "https://0peteradel.github.io/airpilot/assets/screen-access.webp"
+        ],
+        "featureList": [
+          "Hands-free voice and vision control for Android apps",
+          "Bring your own free Gemini Live, OpenRouter, Groq, or local Ollama keys",
+          "Offline ONNX wake word and 96-D voiceprint lock",
+          "On-device SQLite memory with app playbooks",
+          "Native Arabic RTL interface and shortcuts",
+          "AES-256-GCM encrypted API keys with banking and OTP safety blocks"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://0peteradel.github.io/airpilot/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is AirPilot really free to run?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. AirPilot is Apache 2.0 open source with no subscription or proxy server. Paste a free Google AI Studio key for Gemini Live voice + screen, sign in with OpenRouter for :free models, use Groq, or point it at a local Ollama server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Play Protect warn about sideloaded APKs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google Play Protect may block apps requesting sensitive permissions, including Accessibility and Notification Listener. Keep Play Protect enabled. A Play Protect appeal has also been submitted for AirPilot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are passwords, OTPs, and banking apps protected?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "API keys are encrypted inside AndroidKeyStore (AES-256-GCM) with cloud backups disabled. Password inputs, permission dialogs, installers, and banking apps are blocked from automation, and risky taps (Send, Delete, Pay) ask for explicit on-screen confirmation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Android versions are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One universal APK supports Android 11 through Android 16 (API 30–36). On Android 13+, AirPilot uses the native Accessibility InputMethod bridge; on Android 11–12, it automatically falls back to ACTION_SET_TEXT and ACTION_IME_ENTER."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Accessibility disconnect on Xiaomi / HyperOS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aggressive OEM task killers can drop Accessibility binders when clearing Recents. AirPilot v1.5.0 includes built-in Always-Ready Standby + Recents Shield (skips Clear All X automatically) plus optional 0.1s WRITE_SECURE_SETTINGS / Shizuku auto-heal. Also keep Battery on No restrictions and enable Autostart."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I contribute a provider or translation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Check our open good first issues and CONTRIBUTING.md. Every PR automatically runs unit tests, Android Lint, and builds a downloadable debug APK."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://0peteradel.github.io/airpilot/#demo-video",
+        "name": "AirPilot v1.5.0 Live Demo on Android 15",
+        "description": "Real Android 15 (Xiaomi HyperOS) recording demonstrating AirPilot v1.5.0 wake word, YouTube voice control, X scrolling with timer, and Gmail Screen AirPilot translation.",
+        "thumbnailUrl": "https://0peteradel.github.io/airpilot/assets/airpilot-demo-poster.webp",
+        "contentUrl": "https://0peteradel.github.io/airpilot/assets/airpilot-demo.mp4",
+        "uploadDate": "2026-12-26T20:18:00Z",
+        "duration": "PT2M56S",
+        "inLanguage": "en",
+        "hasPart": [
+          {
+            "@type": "Clip",
+            "name": "Wake Word & Voice Match",
+            "startOffset": 0,
+            "endOffset": 21,
+            "url": "https://0peteradel.github.io/airpilot/?state=listening#demo"
+          },
+          {
+            "@type": "Clip",
+            "name": "YouTube & Auto-Update",
+            "startOffset": 21,
+            "endOffset": 91,
+            "url": "https://0peteradel.github.io/airpilot/?state=acting#demo"
+          },
+          {
+            "@type": "Clip",
+            "name": "X Control & Timer",
+            "startOffset": 91,
+            "endOffset": 131,
+            "url": "https://0peteradel.github.io/airpilot/?state=memory#demo"
+          },
+          {
+            "@type": "Clip",
+            "name": "Gmail & Screen AirPilot",
+            "startOffset": 131,
+            "endOffset": 176,
+            "url": "https://0peteradel.github.io/airpilot/?state=shield#demo"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
+
+  <!-- Single-weight vector icon sprite -->
+  <svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13l11-6.5L7 5.5Z"/></symbol>
+    <symbol id="ic-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="ic-cursor" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5 20.5 11l-7.2 2.4L10.8 21 4.5 3.5Z"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="ic-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <defs>
+      <linearGradient id="ic-obt-grad" x1="76.787" y1="113.404" x2="110.685" y2="152.480" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#9b58dc"/>
+        <stop offset="1" stop-color="#321c92"/>
+      </linearGradient>
+    </defs>
+    <symbol id="ic-uptodown" viewBox="0 0 100 100">
+      <g fill="#00aad5">
+        <path d="M166.094 117.861a4.06 4.06 0 0 0 5.742 0l11.485-11.485a4.06 4.06 0 0 0 0-5.742l-11.485-11.485a4.06 4.06 0 0 0-5.742 0l-11.485 11.485a4.06 4.06 0 0 0 0 5.742Z" transform="translate(-118.956 -87.96)"/>
+        <path d="m213.1 139.754-11.485-11.485a4.06 4.06 0 0 0-5.742 0l-11.485 11.485a4.06 4.06 0 0 1-5.742 0l-11.485-11.485a4.06 4.06 0 0 0-5.742 0l-11.485 11.485a4.06 4.06 0 0 1-5.742 0l-11.485-11.485a4.06 4.06 0 0 0-5.742 0l-11.485 11.485a4.06 4.06 0 0 0 0 5.742l14.356 14.356 17.227 17.227 14.356 14.356a4.06 4.06 0 0 0 5.742 0l14.356-14.356 17.227-17.227L213.1 145.5a4.06 4.06 0 0 0 0-5.746" transform="translate(-114.29 -92.625)"/>
+      </g>
+    </symbol>
+    <symbol id="ic-obtainium" viewBox="66 96 68 66">
+      <path d="m 109.8808,153.22596 c -0.73146,-0.38777 -5.00657,-2.75679 -25.032416,-13.87149 -5.57273,-3.09297 -10.93823,-6.06723 -11.92332,-6.60948 -2.23728,-1.23152 -2.58105,-1.53456 -2.58105,-2.27528 0,-0.3879 0.89293,-2.87231 2.98561,-8.30689 1.64209,-4.2644 3.09426,-8.0014 3.22705,-8.30444 0.3024,-0.69008 0.78972,-1.27621 1.26573,-1.52236 0.44558,-0.23042 11.58052,-4.29685 12.14814,-4.43644 0.61355,-0.1509 1.1428,0.13977 1.45487,0.79901 0.14976,0.31638 0.77213,1.94934 1.38303,3.6288 0.6109,1.67945 1.52036,4.16275 2.02104,5.51844 1.14709,3.10604 1.18992,3.54589 0.3912,4.01771 -0.2117,0.12505 -1.58874,0.66539 -3.06009,1.20075 -1.47136,0.53536 -2.87533,1.08982 -3.11993,1.23213 -0.56422,0.32826 -0.64913,0.83523 -0.20815,1.24273 0.17523,0.16193 3.00434,1.77571 6.28691,3.58618 9.174936,5.06035 8.665596,4.83136 9.277626,4.17097 0.29987,-0.32356 5.78141,-14.266 6.09596,-15.50521 0.1344,-0.5295 0.11969,-0.60308 -0.16695,-0.83519 -0.39165,-0.31714 -0.335,-0.33071 -3.93797,0.9431 -3.56937,1.26192 -3.90926,1.28864 -4.38744,0.34488 -0.25108,-0.49556 -4.095796,-11.05481 -4.334456,-11.90432 -0.15438,-0.5495 0.0344,-1.0717 0.49701,-1.37482 0.19228,-0.12598 2.990116,-1.19935 6.217406,-2.38526 4.78924,-1.75986 6.0081,-2.15842 6.63117,-2.16837 0.8037,-0.0128 0.90917,0.0424 15.64514,8.19599 1.02104,0.56495 1.56579,1.15961 1.56579,1.70925 0,0.21814 -3.6538,9.91011 -8.11957,21.53771 -6.2982,16.39877 -8.19916,21.21114 -8.4744,21.45338 -0.46789,0.41179 -0.8512,0.39392 -1.74794,-0.0815 z" fill="url(#ic-obt-grad)" stroke="url(#ic-obt-grad)" stroke-width="0.2"/>
+    </symbol>
+    <symbol id="ic-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="ic-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></symbol>
+    <symbol id="ic-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="ic-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6 6-6-6 6-6"/></symbol>
+    <symbol id="ic-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"/><circle cx="12" cy="12.5" r="3.2"/></symbol>
+    <symbol id="ic-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></symbol>
+    <symbol id="ic-send" viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 4.2 21 12 3.5 19.8l2.2-6.4L14 12l-8.3-1.4-2.2-6.4Z"/></symbol>
+    <symbol id="ic-check-double" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 12.5 4 4L15 7.5"/><path d="m9 15.5 2 2L21 7.5"/></symbol>
+    <symbol id="ic-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M6 12.8a10 10 0 0 1 12 0"/><path d="M9.6 16.5a5 5 0 0 1 4.8 0"/><circle cx="12" cy="19.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-signal" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="3" height="5" rx="1"/><rect x="8" y="12" width="3" height="8" rx="1"/><rect x="13" y="8" width="3" height="12" rx="1"/><rect x="18" y="4" width="3" height="16" rx="1"/></symbol>
+    <symbol id="ic-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="2.5" y="7" width="16.5" height="10" rx="2"/><path d="M21 10.5v3" stroke-linecap="round"/><rect x="4.8" y="9.2" width="10.5" height="5.6" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5Z"/><path d="M9.6 9.1c.2 1.6 1.7 3.7 4 4.7.5.2 1.1 0 1.4-.4l.7-.8"/></symbol>
+    <symbol id="ic-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 7.5v9l7.5-4.5-7.5-4.5Z"/></symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></symbol>
+    <symbol id="ic-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></symbol>
+    <symbol id="ic-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="ic-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9.5 9-5.5 9 5.5H3Z"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7 9 7"/><path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9.5"/></symbol>
+    <symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20.5l1.3-4.2A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5a13 13 0 0 1 0 17M12 3.5a13 13 0 0 0 0 17"/></symbol>
+    <symbol id="ic-call" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v2.7a1.8 1.8 0 0 1-2 1.8A17.8 17.8 0 0 1 3 5a1.8 1.8 0 0 1 1.8-2h2.7a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.8.8 2.6a1.8 1.8 0 0 1-.4 1.9L8.6 10.1a14 14 0 0 0 5.3 5.3l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.4 1.7.7 2.6.8a1.8 1.8 0 0 1 1.5 1.8Z"/></symbol>
+    <symbol id="ic-play-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5L10 15.5v-7Z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <!-- Slim opaque scrolled header (hidden over Hero, appears cleanly once scrolled past) -->
+  <div class="sticky-bar" id="sticky-bar" data-scrolled="false" aria-hidden="true">
+    <div class="sticky-bar-inner">
+      <a class="brand brand-sm" href="#top" tabindex="-1">
+        <svg class="brand-glyph" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M9.4 6.2 24.4 14.5q2.9 1.6-.2 2.4l-5.1 1.2q-2.3.5-3.2 2.7l-2.1 5q-1.1 2.7-1.7-.4L7.5 7.7q-.8-3.1 1.9-1.5Z" fill="currentColor"/>
+        </svg>
+        <span translate="no">AirPilot</span>
+      </a>
+      <nav class="sticky-links" aria-label="Section shortcuts">
+        <a href="#demo" tabindex="-1" data-i18n="nav_demo">Demo</a>
+        <a href="#screens" tabindex="-1" data-i18n="nav_screens">Screens</a>
+        <a href="#compare" tabindex="-1" data-i18n="nav_compare">Compare</a>
+        <a href="#install" tabindex="-1" data-i18n="nav_install">Install</a>
+        <a href="#faq" tabindex="-1" data-i18n="nav_faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn lang-btn-sync" type="button" tabindex="-1" data-lang-switch aria-label="Switch language to Arabic">العربية</button>
+        <a href="#install" class="btn btn-dark btn-compact" tabindex="-1" data-i18n="nav_download" data-track-cta="sticky_bar">Download</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- =====================================================================
+         HERO — Framed Daylight Studio Canvas + Emerging OLED Phone + Rounded Cursor
+         ===================================================================== -->
+    <div class="hero-shell">
+      <section class="hero-frame" id="hero" aria-labelledby="hero-title">
+        <header class="hero-nav">
+          <a class="brand" href="#top">
+            <svg class="brand-glyph" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M9.4 6.2 24.4 14.5q2.9 1.6-.2 2.4l-5.1 1.2q-2.3.5-3.2 2.7l-2.1 5q-1.1 2.7-1.7-.4L7.5 7.7q-.8-3.1 1.9-1.5Z" fill="currentColor"/>
+            </svg>
+            <span translate="no">AirPilot</span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary">
+            <a href="#demo" data-i18n="nav_demo">Demo</a>
+            <a href="#screens" data-i18n="nav_screens">Screens</a>
+            <a href="#compare" data-i18n="nav_compare">Compare</a>
+            <a href="#install" data-i18n="nav_install">Install</a>
+            <a href="#faq" data-i18n="nav_faq">FAQ</a>
+            <a href="https://github.com/0PeterAdel/airpilot" target="_blank" rel="noopener noreferrer" data-umami-event="github_repo" data-umami-event-source="nav">
+              <span translate="no">GitHub</span>
+              <svg class="icon-sm" aria-hidden="true"><use href="#ic-ext"/></svg>
+            </a>
+          </nav>
+
+          <div class="nav-actions">
+            <button id="lang-toggle" class="lang-btn" type="button" data-lang-switch aria-label="Switch language to Arabic">العربية</button>
+            <a href="#install" class="btn btn-dark btn-compact" data-i18n="nav_download" data-track-cta="nav">Download</a>
+          </div>
+        </header>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title" class="hero-title" data-i18n="hero_title">Speak to your phone.<br>Keep your keys.</h1>
+            <p class="hero-lead" data-i18n="hero_lead">
+              An open-source Android voice and vision agent that runs on your own free Gemini Live, OpenRouter, Groq, or local Ollama keys. No proxy server. 12.5&nbsp;MB total (incl. offline ONNX Wake Word).
+            </p>
+
+            <div class="hero-ctas">
+              <a class="btn btn-dark hero-btn-primary" href="https://airpilot.en.uptodown.com/android" target="_blank" rel="noopener noreferrer" data-umami-event="download_uptodown" data-umami-event-source="hero">
+                <svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg>
+                <span data-i18n="hero_cta_download">Get AirPilot on Uptodown</span>
+              </a>
+              <a class="btn btn-ghost" href="#install" data-track-cta="hero_adb">
+                <svg class="icon" aria-hidden="true"><use href="#ic-terminal"/></svg>
+                <span data-i18n="hero_cta_adb">Install via ADB</span>
+              </a>
+            </div>
+
+            <div class="store-badges hero-store-badges" role="group" aria-label="Also available on Android stores">
+              <a class="store-badge" href="https://github.com/0PeterAdel/airpilot/releases/latest/download/AirPilot.apk" data-umami-event="download_apk" data-umami-event-source="hero">
+                <svg class="store-badge-icon" width="26" height="26" aria-hidden="true"><use href="#ic-download"/></svg>
+                <span class="store-badge-text">
+                  <span class="store-badge-eyebrow" data-i18n="store_github_download">Download APK</span>
+                  <span class="store-badge-name" translate="no">GitHub</span>
+                </span>
+              </a>
+              <a class="store-badge" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.airpilot.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2F0PeterAdel%2Fairpilot%22%2C%22author%22%3A%220PeterAdel%22%2C%22name%22%3A%22AirPilot%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22includeDrafts%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertReleaseTitlesFilter%5C%22%3Afalse%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertReleaseNotesFilter%5C%22%3Afalse%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22versionSource%5C%22%3A%5C%22source%5C%22%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22includeTarballs%5C%22%3Afalse%2C%5C%22tarballedApkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22minimumUpdateAgeDays%5C%22%3A%5C%22%5C%22%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22detectionDateAsReleaseDate%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22AirPilot%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22Peter%20Adel%5C%22%2C%5C%22installerMode%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22allowedSigningCertHashes%5C%22%3A%5C%2277%3AF0%3AD3%3A90%3A22%3A53%3AB1%3A33%3A36%3A29%3AF0%3A01%3A93%3A08%3A37%3ACD%3AEA%3AAF%3AD3%3AD4%3A83%3A64%3AA9%3AFD%3A75%3A4D%3AAD%3A7E%3AE3%3A30%3A3F%3A6C%5C%22%2C%5C%22about%5C%22%3A%5C%22Open-source%20voice%20%26%20vision%20AI%20agent%20for%20Android%20with%20free%20providers%5C%22%2C%5C%22updateHealthStaleRelease%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthStaleVersion%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthFailedChecks%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthArchived%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthFilteredReleases%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthMissingCertHash%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthMultipleApks%5C%22%3A%5C%22%5C%22%2C%5C%22github-creds%5C%22%3A%5C%22%5C%22%2C%5C%22GHReqPrefix%5C%22%3A%5C%22%5C%22%2C%5C%22checkRepoRename%5C%22%3Afalse%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22installedVersionMatch%5C%22%3A%5C%22name%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D" target="_blank" rel="noopener noreferrer" data-umami-event="download_obtainium" data-umami-event-source="hero">
+                <svg class="store-badge-icon" width="26" height="26" aria-hidden="true"><use href="#ic-obtainium"/></svg>
+                <span class="store-badge-text">
+                  <span class="store-badge-eyebrow" data-i18n="store_get_on">Get it on</span>
+                  <span class="store-badge-name" translate="no">Obtainium</span>
+                </span>
+              </a>
+            </div>
+
+            <ul class="hero-facts" aria-label="Key facts">
+              <li data-i18n="spec_size">12.5&nbsp;MB APK</li>
+              <li data-i18n="spec_live">Free Gemini Live</li>
+              <li><a href="https://www.virustotal.com/gui/file/d27fe67b84cef37ddd347cc88f4dba83c7769929c49fcd3f52f2ddab347313dc" target="_blank" rel="noopener noreferrer" data-i18n="spec_vt" data-umami-event="virustotal_check" data-umami-event-source="hero">0/59 VirusTotal (v1.5.0)</a></li>
+              <li data-i18n="spec_android">Android 11–16</li>
+              <li><a href="https://github.com/0PeterAdel/airpilot/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" translate="no" data-umami-event="github_license" data-umami-event-source="hero">Apache 2.0</a></li>
+            </ul>
+          </div>
+
+          <div class="hero-showcase">
+            <div class="hero-phone-wrap">
+              <div class="hero-phone" role="img" aria-label="AirPilot AI provider picker running on Android 15">
+                <div class="hero-phone-screen">
+                  <img
+                    src="assets/screen-providers.webp"
+                    width="640"
+                    height="1423"
+                    fetchpriority="high"
+                    alt="AirPilot dark bottom sheet on Android 15 showing Google Gemini Live Voice, OpenRouter OAuth, Groq, and local Ollama"
+                  >
+                </div>
+              </div>
+
+              <!-- Sculptural softly-rounded 3D cursor — strictly NO surrounding circle -->
+              <div class="hero-cursor-stage" id="hero-cursor-stage" role="button" tabindex="0" aria-label="Interactive AirPilot rounded cursor — click or press Enter to pulse">
+                <div class="cursor-spring-wrap" id="hero-cursor-spring">
+                  <div class="cursor-press-wrap" id="hero-cursor-press">
+                    <svg id="hero-cursor-svg" class="hero-cursor-svg" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="curExtrudeGrad" x1="88" y1="68" x2="246" y2="256" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#22D3EE"/>
+                          <stop offset="50%" stop-color="#02677E"/>
+                          <stop offset="100%" stop-color="#0B2D42"/>
+                        </linearGradient>
+                        <linearGradient id="curBodyGrad" x1="84" y1="60" x2="238" y2="250" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#FFFFFF"/>
+                          <stop offset="52%" stop-color="#F2F8FC"/>
+                          <stop offset="86%" stop-color="#D7EBF6"/>
+                          <stop offset="100%" stop-color="#A5D8EE"/>
+                        </linearGradient>
+                        <linearGradient id="curRimGrad" x1="78" y1="54" x2="244" y2="248" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#FFFFFF"/>
+                          <stop offset="58%" stop-color="#9CD7EA" stop-opacity="0.72"/>
+                          <stop offset="100%" stop-color="#02677E" stop-opacity="0.65"/>
+                        </linearGradient>
+                        <linearGradient id="curSheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+                          <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+                          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                        </linearGradient>
+                        <clipPath id="cur-body-clip">
+                          <path d="M 98.8 66.5 L 231.2 139.5 Q 256 153 230.7 157.7 L 185.4 168.8 Q 164 174 155.5 194.3 L 137.3 237.9 Q 127 262 121.6 234.8 L 82.4 79.2 Q 75 51 98.8 66.5 Z"/>
+                        </clipPath>
+                      </defs>
+
+                      <circle class="cur-ripple cur-ripple-1" cx="84" cy="62" r="14" stroke-width="2.2"/>
+                      <circle class="cur-ripple cur-ripple-2" cx="84" cy="62" r="14" stroke-width="1.4"/>
+
+                      <path
+                        transform="translate(9 14)"
+                        d="M 98.8 66.5 L 231.2 139.5 Q 256 153 230.7 157.7 L 185.4 168.8 Q 164 174 155.5 194.3 L 137.3 237.9 Q 127 262 121.6 234.8 L 82.4 79.2 Q 75 51 98.8 66.5 Z"
+                        fill="url(#curExtrudeGrad)"
+                      />
+                      <path
+                        transform="translate(3 5)"
+                        d="M 98.8 66.5 L 231.2 139.5 Q 256 153 230.7 157.7 L 185.4 168.8 Q 164 174 155.5 194.3 L 137.3 237.9 Q 127 262 121.6 234.8 L 82.4 79.2 Q 75 51 98.8 66.5 Z"
+                        fill="#0B0F17"
+                        fill-opacity="0.18"
+                      />
+                      <path
+                        d="M 98.8 66.5 L 231.2 139.5 Q 256 153 230.7 157.7 L 185.4 168.8 Q 164 174 155.5 194.3 L 137.3 237.9 Q 127 262 121.6 234.8 L 82.4 79.2 Q 75 51 98.8 66.5 Z"
+                        fill="url(#curBodyGrad)"
+                        stroke="url(#curRimGrad)"
+                        stroke-width="2.4"
+                        stroke-linejoin="round"
+                      />
+                      <g clip-path="url(#cur-body-clip)">
+                        <rect class="cur-sheen" x="-80" y="0" width="76" height="320" fill="url(#curSheenGrad)" transform="rotate(24 160 160)"/>
+                      </g>
+                      <path
+                        d="M 96 76 Q 89 72 91 81 L 122 204"
+                        stroke="#FFFFFF"
+                        stroke-opacity="0.92"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 2 — #demo: Hairline Editorial Split + Titanium Phone Plinth
+         ===================================================================== -->
+    <section id="demo" class="section" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="stage-grid">
+          <div class="demo-left">
+            <div class="section-head demo-head">
+              <h2 id="demo-title" class="section-title" data-i18n="demo_title">Four states.<br>One clear HUD.</h2>
+              <p class="section-sub" data-i18n="demo_sub">
+                Click any chapter below to jump to that moment in this real Android 15 recording of AirPilot v1.5.0.
+              </p>
+            </div>
+
+            <div class="state-list" role="group" aria-label="Demo video chapters">
+              <button class="state-tab" type="button" id="tab-listening" data-state="listening" data-time="0" aria-selected="true" aria-pressed="true">
+                <span class="state-name" data-i18n="state_listening_title">0:00 · Wake Word &amp; Voice Match</span>
+                <span class="state-desc" data-i18n="state_listening_desc">Enrolls a custom wake phrase locally with Silero VAD v5 and 96-D voiceprint lock, then opens on the home screen.</span>
+                <span class="state-progress" aria-hidden="true"><span class="state-progress-fill"></span></span>
+              </button>
+
+              <button class="state-tab" type="button" id="tab-acting" data-state="acting" data-time="21" aria-selected="false" aria-pressed="false">
+                <span class="state-name" data-i18n="state_acting_title">0:21 · YouTube &amp; Auto-Update</span>
+                <span class="state-desc" data-i18n="state_acting_desc">Opens YouTube hands-free, skips the ad, plays music, and previews the SHA-256-verified v1.5.0 update and Bento menu.</span>
+                <span class="state-progress" aria-hidden="true"><span class="state-progress-fill"></span></span>
+              </button>
+
+              <button class="state-tab" type="button" id="tab-memory" data-state="memory" data-time="91" aria-selected="false" aria-pressed="false">
+                <span class="state-name" data-i18n="state_memory_title">1:31 · X Control &amp; Timer</span>
+                <span class="state-desc" data-i18n="state_memory_desc">Scrolls X with the live Cyan Glider cursor, types a reply, and launches a 2-minute Clock timer directly.</span>
+                <span class="state-progress" aria-hidden="true"><span class="state-progress-fill"></span></span>
+              </button>
+
+              <button class="state-tab" type="button" id="tab-shield" data-state="shield" data-time="131" aria-selected="false" aria-pressed="false">
+                <span class="state-name" data-i18n="state_shield_title">2:11 · Gmail &amp; Screen AirPilot</span>
+                <span class="state-desc" data-i18n="state_shield_desc">Composes a bilingual email in Gmail, translates it via the floating Screen AirPilot overlay, and stops cleanly.</span>
+                <span class="state-progress" aria-hidden="true"><span class="state-progress-fill"></span></span>
+              </button>
+            </div>
+
+            <p class="demo-meta-note" data-i18n="demo_badge">Real recording · Xiaomi Android 15 (HyperOS) · AirPilot v1.5.0</p>
+            <p class="sim-feedback demo-stop-feedback" id="hud-stop-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="demo-stage-plinth">
+            <div class="phone-chassis">
+              <span class="hw-btn hw-vol-up" aria-hidden="true"></span>
+              <span class="hw-btn hw-vol-down" aria-hidden="true"></span>
+              <span class="hw-btn hw-power" aria-hidden="true"></span>
+
+              <div class="phone-frame">
+                <div class="phone-screen phone-screen-video" id="demo-phone" data-paused="false">
+                  <video
+                    id="demo-video"
+                    class="demo-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    poster="assets/airpilot-demo-poster.webp"
+                    aria-label="AirPilot v1.5.0 real Android 15 voice and vision demo"
+                  >
+                    <source src="assets/airpilot-demo.mp4" type="video/mp4" />
+                  </video>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quiet corner playback controls matching studio plinth aesthetic -->
+            <button class="plinth-ctrl plinth-ctrl-top-end" id="demo-mute-toggle" type="button" aria-pressed="true" aria-label="Unmute video">
+              <svg class="icon-sm" aria-hidden="true"><use id="demo-mute-icon" href="#ic-volume-off"/></svg>
+            </button>
+
+            <button class="plinth-ctrl plinth-ctrl-start" id="demo-replay-btn" type="button" aria-label="Replay video">
+              <svg class="icon-sm" aria-hidden="true"><use href="#ic-replay"/></svg>
+            </button>
+
+            <div class="plinth-status" aria-live="polite">
+              <span class="beat-dots" aria-hidden="true">
+                <span class="beat-dot" data-dot="1"></span>
+                <span class="beat-dot" data-dot="2"></span>
+                <span class="beat-dot" data-dot="3"></span>
+              </span>
+              <span class="demo-step-label" id="demo-step-label"></span>
+            </div>
+
+            <button class="plinth-ctrl plinth-ctrl-end" id="demo-play-toggle" type="button" aria-pressed="false" aria-label="Pause video">
+              <svg class="icon-sm" aria-hidden="true"><use id="demo-play-icon" href="#ic-pause"/></svg>
+              <span class="sr-only" id="demo-play-label" data-i18n="demo_pause">Pause</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 — #screens: Flipped Limestone Gallery (100% Uncropped Phone)
+         ===================================================================== -->
+    <section id="screens" class="section section-subtle" aria-labelledby="screens-title">
+      <div class="container">
+        <div class="gallery-grid">
+          <div class="screens-plinth">
+            <div class="shot-device">
+              <div class="shot-viewport">
+                <img
+                  class="shot-layer"
+                  data-shot-index="0"
+                  data-active="true"
+                  data-alt-key="alt_welcome"
+                  src="assets/screen-welcome.webp"
+                  width="640"
+                  height="1423"
+                  loading="eager"
+                  alt="AirPilot welcome screen on Android 15 showing the glowing cobalt-cyan orb and Get started button"
+                >
+                <img
+                  class="shot-layer"
+                  data-shot-index="1"
+                  data-active="false"
+                  data-alt-key="alt_providers"
+                  src="assets/screen-providers.webp"
+                  width="640"
+                  height="1423"
+                  loading="lazy"
+                  alt="AirPilot multi-provider bottom sheet listing Google Gemini, OpenRouter, Groq, Ollama, and custom APIs"
+                >
+                <img
+                  class="shot-layer"
+                  data-shot-index="2"
+                  data-active="false"
+                  data-alt-key="alt_openrouter"
+                  src="assets/screen-openrouter.webp"
+                  width="640"
+                  height="1423"
+                  loading="lazy"
+                  alt="AirPilot one-tap OpenRouter OAuth PKCE sign-in screen on Android 15"
+                >
+                <img
+                  class="shot-layer"
+                  data-shot-index="3"
+                  data-active="false"
+                  data-alt-key="alt_models"
+                  src="assets/screen-live-models.webp"
+                  width="640"
+                  height="1423"
+                  loading="lazy"
+                  alt="AirPilot live model discovery dropdown showing active Gemini Live Voice models"
+                >
+                <img
+                  class="shot-layer"
+                  data-shot-index="4"
+                  data-active="false"
+                  data-alt-key="alt_access"
+                  src="assets/screen-access.webp"
+                  width="640"
+                  height="1423"
+                  loading="lazy"
+                  alt="AirPilot guided Accessibility setup screen with installed apps orbiting the glider"
+                >
+              </div>
+            </div>
+            <div class="shot-counter" id="shot-counter" translate="no">01 / 05</div>
+          </div>
+
+          <div class="screens-copy">
+            <div class="section-head screens-head">
+              <h2 id="screens-title" class="section-title" data-i18n="screens_title">Captured on<br>Android 15.</h2>
+              <p class="section-sub" data-i18n="screens_sub">
+                Real OLED screens with full edge-to-edge insets, searchable dark bottom sheets, and zero jarring white popups.
+              </p>
+            </div>
+
+            <div class="shot-tabs" role="group" aria-label="Android app screenshots">
+              <button class="shot-tab" type="button" data-index="0" aria-selected="true">
+                <span class="shot-num" translate="no">01</span>
+                <strong data-i18n="shot_welcome_t">Pure OLED onboarding</strong>
+                <span class="shot-desc" data-i18n="shot_welcome_d">True black canvas with the animated AirPilot Orb and zero clutter.</span>
+              </button>
+              <button class="shot-tab" type="button" data-index="1" aria-selected="false">
+                <span class="shot-num" translate="no">02</span>
+                <strong data-i18n="shot_providers_t">Multi-provider picker sheet</strong>
+                <span class="shot-desc" data-i18n="shot_providers_d">Full-width dark bottom sheet covering Gemini, OpenRouter, Groq, Ollama, and custom APIs.</span>
+              </button>
+              <button class="shot-tab" type="button" data-index="2" aria-selected="false">
+                <span class="shot-num" translate="no">03</span>
+                <strong data-i18n="shot_openrouter_t">One-tap OpenRouter OAuth PKCE</strong>
+                <span class="shot-desc" data-i18n="shot_openrouter_d">Sign in straight from the phone with zero backend server and zero client secret.</span>
+              </button>
+              <button class="shot-tab" type="button" data-index="3" aria-selected="false">
+                <span class="shot-num" translate="no">04</span>
+                <strong data-i18n="shot_models_t">Live model discovery</strong>
+                <span class="shot-desc" data-i18n="shot_models_d">Fetches active models the moment you connect a key and auto-picks the fastest Live Voice model.</span>
+              </button>
+              <button class="shot-tab" type="button" data-index="4" aria-selected="false">
+                <span class="shot-num" translate="no">05</span>
+                <strong data-i18n="shot_access_t">Guided Accessibility setup</strong>
+                <span class="shot-desc" data-i18n="shot_access_d">Shows your real installed apps orbiting the glider with device-aware Restricted Settings help.</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4 — #compare: Open Architectural Spec Table
+         ===================================================================== -->
+    <section id="compare" class="section" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="editorial-row">
+          <h2 id="compare-title" class="section-title" data-i18n="compare_title">Why AirPilot?</h2>
+          <p class="section-sub" data-i18n="compare_sub">
+            Built to be tiny, free-tier friendly, private by default, and fluent in both Arabic and English.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="cmp_col_feature">Capability</th>
+                <th scope="col" class="col-airpilot" translate="no">AirPilot</th>
+                <th scope="col" data-i18n="cmp_col_paid">Paid proxy agents</th>
+                <th scope="col" data-i18n="cmp_col_heavy">Heavy multi-APK agents</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="cmp_size">Universal APK size</th>
+                <td class="col-airpilot"><span class="check-line"><svg aria-hidden="true"><use href="#ic-check"/></svg><span>12.5&nbsp;MB (R8 + ONNX)</span></span></td>
+                <td data-i18n="cmp_size_paid">Cloud app + subscription</td>
+                <td data-i18n="cmp_size_heavy">~63&nbsp;MB split across 3 APKs</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cmp_voice">Live voice + screen</th>
+                <td class="col-airpilot"><span class="check-line"><svg aria-hidden="true"><use href="#ic-check"/></svg><span data-i18n="cmp_voice_ap">Free Gemini Live key</span></span></td>
+                <td data-i18n="cmp_voice_paid">Paid monthly plan</td>
+                <td data-i18n="cmp_voice_heavy">Paid OpenAI key required</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cmp_android">Android compatibility</th>
+                <td class="col-airpilot"><span class="check-line"><svg aria-hidden="true"><use href="#ic-check"/></svg><span data-i18n="cmp_android_ap">Android 11–16 (API 30+)</span></span></td>
+                <td data-i18n="cmp_android_paid">Varies by service</td>
+                <td data-i18n="cmp_android_heavy">Android 12+ (shots 14+)</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cmp_memory">On-device memory</th>
+                <td class="col-airpilot"><span class="check-line"><svg aria-hidden="true"><use href="#ic-check"/></svg><span data-i18n="cmp_memory_ap">SQLite + App Playbooks</span></span></td>
+                <td data-i18n="cmp_memory_paid">Stored on vendor cloud</td>
+                <td data-i18n="cmp_memory_heavy">Stateless per request</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cmp_arabic">Arabic RTL &amp; shortcuts</th>
+                <td class="col-airpilot"><span class="check-line"><svg aria-hidden="true"><use href="#ic-check"/></svg><span data-i18n="cmp_arabic_ap">Native RTL + Arabic open_app</span></span></td>
+                <td data-i18n="cmp_arabic_paid">Limited</td>
+                <td data-i18n="cmp_arabic_heavy">English &amp; Chinese only</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cmp_privacy">License &amp; transparency</th>
+                <td class="col-airpilot"><span class="check-line"><svg aria-hidden="true"><use href="#ic-check"/></svg><span data-i18n="cmp_privacy_ap">Apache 2.0 · CI-signed · 0/59 VT</span></span></td>
+                <td data-i18n="cmp_privacy_paid">Closed source</td>
+                <td data-i18n="cmp_privacy_heavy">MIT open source</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5 — #install: Two-Column Utility Blueprint
+         ===================================================================== -->
+    <section id="install" class="section section-subtle" aria-labelledby="install-title">
+      <div class="container">
+        <div class="editorial-row">
+          <h2 id="install-title" class="section-title" data-i18n="install_title">Install and verify v1.5.0.</h2>
+          <p class="section-sub" data-i18n="install_sub">
+            One signed universal APK for Android 11 through 16. Verify its SHA-256 checksum or install directly via ADB.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-col">
+            <h3 data-i18n="inst_apk_title">Install directly on Android</h3>
+            <p class="install-desc" data-i18n="inst_apk_desc">
+              Find AirPilot on Uptodown, or download the signed release APK from GitHub. Play Protect may still block installation.
+            </p>
+            <div class="install-actions">
+              <a class="btn btn-dark" href="https://airpilot.en.uptodown.com/android" target="_blank" rel="noopener noreferrer" data-umami-event="download_uptodown" data-umami-event-source="install">
+                <svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg>
+                <span data-i18n="inst_apk_btn">Get AirPilot on Uptodown</span>
+              </a>
+            </div>
+
+            <div class="store-badges install-store-badges" role="group" aria-label="Also available on Android stores">
+              <a class="store-badge" href="https://github.com/0PeterAdel/airpilot/releases/latest/download/AirPilot.apk" data-umami-event="download_apk" data-umami-event-source="install">
+                <svg class="store-badge-icon" width="26" height="26" aria-hidden="true"><use href="#ic-download"/></svg>
+                <span class="store-badge-text">
+                  <span class="store-badge-eyebrow" data-i18n="store_github_download">Download APK</span>
+                  <span class="store-badge-name" translate="no">GitHub</span>
+                </span>
+              </a>
+              <a class="store-badge" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.airpilot.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2F0PeterAdel%2Fairpilot%22%2C%22author%22%3A%220PeterAdel%22%2C%22name%22%3A%22AirPilot%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22includeDrafts%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertReleaseTitlesFilter%5C%22%3Afalse%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertReleaseNotesFilter%5C%22%3Afalse%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22versionSource%5C%22%3A%5C%22source%5C%22%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22includeTarballs%5C%22%3Afalse%2C%5C%22tarballedApkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22minimumUpdateAgeDays%5C%22%3A%5C%22%5C%22%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22detectionDateAsReleaseDate%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22AirPilot%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22Peter%20Adel%5C%22%2C%5C%22installerMode%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22allowedSigningCertHashes%5C%22%3A%5C%2277%3AF0%3AD3%3A90%3A22%3A53%3AB1%3A33%3A36%3A29%3AF0%3A01%3A93%3A08%3A37%3ACD%3AEA%3AAF%3AD3%3AD4%3A83%3A64%3AA9%3AFD%3A75%3A4D%3AAD%3A7E%3AE3%3A30%3A3F%3A6C%5C%22%2C%5C%22about%5C%22%3A%5C%22Open-source%20voice%20%26%20vision%20AI%20agent%20for%20Android%20with%20free%20providers%5C%22%2C%5C%22updateHealthStaleRelease%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthStaleVersion%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthFailedChecks%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthArchived%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthFilteredReleases%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthMissingCertHash%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthMultipleApks%5C%22%3A%5C%22%5C%22%2C%5C%22github-creds%5C%22%3A%5C%22%5C%22%2C%5C%22GHReqPrefix%5C%22%3A%5C%22%5C%22%2C%5C%22checkRepoRename%5C%22%3Afalse%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22installedVersionMatch%5C%22%3A%5C%22name%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D" target="_blank" rel="noopener noreferrer" data-umami-event="download_obtainium" data-umami-event-source="install">
+                <svg class="store-badge-icon" width="26" height="26" aria-hidden="true"><use href="#ic-obtainium"/></svg>
+                <span class="store-badge-text">
+                  <span class="store-badge-eyebrow" data-i18n="store_get_on">Get it on</span>
+                  <span class="store-badge-name" translate="no">Obtainium</span>
+                </span>
+              </a>
+            </div>
+
+            <div class="hash-row">
+              <code class="hash-code" id="apk-hash" translate="no">d27fe67b84cef37ddd347cc88f4dba83c7769929c49fcd3f52f2ddab347313dc</code>
+              <button class="copy-btn" type="button" data-copy-target="apk-hash">
+                <svg class="icon-sm" aria-hidden="true"><use href="#ic-copy"/></svg>
+                <span data-i18n="copy_sha">Copy SHA-256</span>
+              </button>
+            </div>
+
+            <ol class="install-steps">
+              <li data-i18n="inst_step_1">If Google Play Protect blocks installation, keep protection enabled and report the warning via GitHub Discussions.</li>
+              <li data-i18n="inst_step_2">For GitHub downloads, verify the release SHA-256 checksum before installing.</li>
+              <li data-i18n="inst_step_3">On Android 13–16: open <strong>App info → ⋮ → Allow restricted settings</strong>, then enable <strong>AirPilot Controls</strong> in Accessibility.</li>
+            </ol>
+
+            <div class="util-links">
+              <a class="meta-link" href="https://github.com/0PeterAdel/airpilot/releases/tag/v1.5.0" target="_blank" rel="noopener noreferrer" data-i18n="inst_release_link" data-umami-event="github_releases" data-umami-event-source="install">Release notes &amp; SHA256SUMS</a>
+              <a class="meta-link" href="https://www.virustotal.com/gui/file/d27fe67b84cef37ddd347cc88f4dba83c7769929c49fcd3f52f2ddab347313dc" target="_blank" rel="noopener noreferrer" data-i18n="inst_vt_link" data-umami-event="virustotal_check" data-umami-event-source="install">VirusTotal 0/59 (v1.5.0)</a>
+            </div>
+          </div>
+
+          <div class="install-col install-col-end">
+            <h3 data-i18n="inst_adb_title">One-line ADB install</h3>
+            <p class="install-desc" data-i18n="inst_adb_desc">
+              For Android developers using ADB on their own test devices. Follow normal device security and installation checks.
+            </p>
+
+            <div class="os-tabs" role="tablist" aria-label="Operating system">
+              <button class="os-tab" role="tab" type="button" id="os-unix" data-os="unix" aria-selected="true" translate="no">Linux / macOS</button>
+              <button class="os-tab" role="tab" type="button" id="os-win" data-os="win" aria-selected="false" translate="no">Windows PowerShell</button>
+            </div>
+
+            <div class="cmd-box">
+              <pre id="adb-cmd" translate="no">curl -fL "https://github.com/0PeterAdel/airpilot/releases/download/v1.5.0/AirPilot.apk" -o ~/Downloads/AirPilot.apk &amp;&amp; echo "d27fe67b84cef37ddd347cc88f4dba83c7769929c49fcd3f52f2ddab347313dc  $HOME/Downloads/AirPilot.apk" | sha256sum -c - &amp;&amp; adb install -r ~/Downloads/AirPilot.apk</pre>
+            </div>
+
+            <div class="util-links">
+              <button class="copy-btn" type="button" data-copy-target="adb-cmd">
+                <svg class="icon-sm" aria-hidden="true"><use href="#ic-copy"/></svg>
+                <span data-i18n="copy_cmd">Copy command</span>
+              </button>
+              <a class="meta-link" href="https://github.com/0PeterAdel/airpilot/blob/main/docs/providers-guide.md" target="_blank" rel="noopener noreferrer" data-i18n="inst_providers_link" data-umami-event="github_providers_guide" data-umami-event-source="install">Free provider setup guide</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6 — #faq: Editorial Split Single-Column Hairline Accordion
+         ===================================================================== -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq-grid">
+          <div class="faq-aside">
+            <h2 id="faq-title" class="section-title" data-i18n="faq_title">Good to know.</h2>
+            <p class="section-sub faq-sub" data-i18n="faq_sub">
+              Answers on free API keys, Play Protect, security, and device compatibility.
+            </p>
+            <a class="meta-link faq-more-link" href="https://github.com/0PeterAdel/airpilot/discussions" target="_blank" rel="noopener noreferrer" data-i18n="faq_ask_link" data-umami-event="github_discussions" data-umami-event-source="faq">Ask on GitHub Discussions</a>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq_1_q">Is AirPilot really free to run?</span>
+                <svg class="faq-plus" aria-hidden="true"><use href="#ic-plus"/></svg>
+              </summary>
+              <div class="faq-body" data-i18n="faq_1_a">
+                Yes. AirPilot is Apache 2.0 open source with no subscription or proxy server. Paste a free Google AI Studio key for Gemini Live voice + screen, sign in with OpenRouter for <code>:free</code> models, use Groq, or point it at a local Ollama server.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq_2_q">Why does Play Protect warn about sideloaded APKs?</span>
+                <svg class="faq-plus" aria-hidden="true"><use href="#ic-plus"/></svg>
+              </summary>
+              <div class="faq-body" data-i18n="faq_2_a">
+                Google Play Protect may block apps requesting sensitive permissions, including Accessibility and Notification Listener. Keep Play Protect enabled. A Play Protect appeal has also been submitted for AirPilot.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq_3_q">How are passwords, OTPs, and banking apps protected?</span>
+                <svg class="faq-plus" aria-hidden="true"><use href="#ic-plus"/></svg>
+              </summary>
+              <div class="faq-body" data-i18n="faq_3_a">
+                API keys are encrypted inside <code>AndroidKeyStore</code> (AES-256-GCM) with cloud backups disabled. Password inputs, permission dialogs, installers, and banking apps are blocked from automation, and risky taps (Send, Delete, Pay) ask for explicit on-screen confirmation.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq_4_q">Which Android versions are supported?</span>
+                <svg class="faq-plus" aria-hidden="true"><use href="#ic-plus"/></svg>
+              </summary>
+              <div class="faq-body" data-i18n="faq_4_a">
+                One universal APK supports Android 11 through Android 16 (API 30–36). On Android 13+, AirPilot uses the native Accessibility InputMethod bridge; on Android 11–12, it automatically falls back to <code>ACTION_SET_TEXT</code> and <code>ACTION_IME_ENTER</code>.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq_5_q">Why does Accessibility disconnect on Xiaomi / HyperOS?</span>
+                <svg class="faq-plus" aria-hidden="true"><use href="#ic-plus"/></svg>
+              </summary>
+              <div class="faq-body" data-i18n="faq_5_a">
+                Aggressive OEM task killers can drop Accessibility binders when clearing Recents. AirPilot v1.5.0 includes built-in <strong>Always-Ready Standby + Recents Shield</strong> (skips Clear All X automatically) plus optional 0.1s <strong><code>WRITE_SECURE_SETTINGS</code> / Shizuku</strong> auto-heal. Also keep Battery on <strong>No restrictions</strong> and enable <strong>Autostart</strong>.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq_6_q">Can I contribute a provider or translation?</span>
+                <svg class="faq-plus" aria-hidden="true"><use href="#ic-plus"/></svg>
+              </summary>
+              <div class="faq-body" data-i18n="faq_6_a">
+                Yes! Check our open <a href="https://github.com/0PeterAdel/airpilot/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22" target="_blank" rel="noopener noreferrer">good first issues</a> and <a href="https://github.com/0PeterAdel/airpilot/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a>. Every PR automatically runs unit tests, Android Lint, and builds a downloadable debug APK.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7 — #get-app: Inverted Pure OLED Closing Showcase
+         ===================================================================== -->
+    <div class="closing-shell">
+      <section id="get-app" class="closing-card" aria-labelledby="closing-title">
+        <div class="closing-copy">
+          <h2 id="closing-title" class="closing-title" data-i18n="closing_title">Your phone, on voice.</h2>
+          <a class="btn btn-light closing-cta" href="https://airpilot.en.uptodown.com/android" target="_blank" rel="noopener noreferrer" data-umami-event="download_uptodown" data-umami-event-source="closing">
+            <svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg>
+            <span data-i18n="hero_cta_download">Get AirPilot on Uptodown</span>
+          </a>
+          <div class="store-badges closing-store-badges" role="group" aria-label="Also available on Android stores">
+              <a class="store-badge store-badge-on-dark" href="https://github.com/0PeterAdel/airpilot/releases/latest/download/AirPilot.apk" data-umami-event="download_apk" data-umami-event-source="closing">
+                <svg class="store-badge-icon" width="26" height="26" aria-hidden="true"><use href="#ic-download"/></svg>
+                <span class="store-badge-text">
+                  <span class="store-badge-eyebrow" data-i18n="store_github_download">Download APK</span>
+                  <span class="store-badge-name" translate="no">GitHub</span>
+                </span>
+              </a>
+              <a class="store-badge store-badge-on-dark" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.airpilot.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2F0PeterAdel%2Fairpilot%22%2C%22author%22%3A%220PeterAdel%22%2C%22name%22%3A%22AirPilot%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22includeDrafts%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertReleaseTitlesFilter%5C%22%3Afalse%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertReleaseNotesFilter%5C%22%3Afalse%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22versionSource%5C%22%3A%5C%22source%5C%22%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22includeZips%5C%22%3Afalse%2C%5C%22zippedApkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22includeTarballs%5C%22%3Afalse%2C%5C%22tarballedApkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22minimumUpdateAgeDays%5C%22%3A%5C%22%5C%22%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%2C%5C%22detectionDateAsReleaseDate%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22AirPilot%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22Peter%20Adel%5C%22%2C%5C%22installerMode%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22allowedSigningCertHashes%5C%22%3A%5C%2277%3AF0%3AD3%3A90%3A22%3A53%3AB1%3A33%3A36%3A29%3AF0%3A01%3A93%3A08%3A37%3ACD%3AEA%3AAF%3AD3%3AD4%3A83%3A64%3AA9%3AFD%3A75%3A4D%3AAD%3A7E%3AE3%3A30%3A3F%3A6C%5C%22%2C%5C%22about%5C%22%3A%5C%22Open-source%20voice%20%26%20vision%20AI%20agent%20for%20Android%20with%20free%20providers%5C%22%2C%5C%22updateHealthStaleRelease%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthStaleVersion%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthFailedChecks%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthArchived%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthFilteredReleases%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthMissingCertHash%5C%22%3A%5C%22%5C%22%2C%5C%22updateHealthMultipleApks%5C%22%3A%5C%22%5C%22%2C%5C%22github-creds%5C%22%3A%5C%22%5C%22%2C%5C%22GHReqPrefix%5C%22%3A%5C%22%5C%22%2C%5C%22checkRepoRename%5C%22%3Afalse%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22installedVersionMatch%5C%22%3A%5C%22name%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3A%22GitHub%22%7D" target="_blank" rel="noopener noreferrer" data-umami-event="download_obtainium" data-umami-event-source="closing">
+                <svg class="store-badge-icon" width="26" height="26" aria-hidden="true"><use href="#ic-obtainium"/></svg>
+                <span class="store-badge-text">
+                  <span class="store-badge-eyebrow" data-i18n="store_get_on">Get it on</span>
+                  <span class="store-badge-name" translate="no">Obtainium</span>
+                </span>
+              </a>
+            </div>
+          <p class="closing-meta">
+            <span data-i18n="closing_meta">Android 11–16 · v1.5.0</span>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/0PeterAdel/airpilot/releases/tag/v1.5.0" target="_blank" rel="noopener noreferrer" data-i18n="closing_notes" data-umami-event="github_releases" data-umami-event-source="closing">Release notes</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/0PeterAdel/airpilot/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" translate="no" data-umami-event="github_license" data-umami-event-source="closing">Apache 2.0</a>
+          </p>
+        </div>
+
+        <div class="closing-phone-wrap">
+          <div class="closing-phone">
+            <img
+              src="assets/screen-access.webp"
+              width="640"
+              height="1423"
+              loading="lazy"
+              alt="AirPilot Accessibility setup screen on Android 15 showing installed apps orbiting the cyan glider cursor"
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="https://github.com/0PeterAdel/airpilot" target="_blank" rel="noopener noreferrer" translate="no" data-umami-event="github_repo" data-umami-event-source="footer">GitHub</a>
+        <a href="https://github.com/0PeterAdel/airpilot/releases" target="_blank" rel="noopener noreferrer" data-i18n="foot_releases" data-umami-event="github_releases" data-umami-event-source="footer">Releases</a>
+        <a href="https://github.com/0PeterAdel/airpilot/discussions" target="_blank" rel="noopener noreferrer" data-i18n="foot_discussions" data-umami-event="github_discussions" data-umami-event-source="footer">Discussions</a>
+        <a href="https://github.com/0PeterAdel/airpilot/security/advisories/new" target="_blank" rel="noopener noreferrer" data-i18n="foot_security" data-umami-event="github_security" data-umami-event-source="footer">Security</a>
+        <a href="./privacy.html" data-umami-event="privacy_policy" data-umami-event-source="footer">Privacy</a>
+        <a href="https://github.com/0PeterAdel/airpilot/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" translate="no" data-umami-event="github_license" data-umami-event-source="footer">Apache 2.0</a>
+      </div>
+      <span class="footer-copy" translate="no">© 2026 AirPilot Contributors</span>
+    </div>
+    <div class="container">
+      <p class="footer-note" data-i18n="foot_disclaimer">
+        AirPilot is an independent open-source project and is not affiliated with Google, OpenAI, OpenRouter, or Groq.
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

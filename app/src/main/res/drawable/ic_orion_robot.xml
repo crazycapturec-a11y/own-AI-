@@ -1,0 +1,164 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft neon halo behind the robot -->
+    <group>
+        <path
+            android:fillColor="#39FF14"
+            android:pathData="M54,54 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"
+            android:alpha="0.16"/>
+    </group>
+
+    <!-- Outer metallic shell, matte black sphere -->
+    <group>
+        <path
+            android:fillColor="#101410"
+            android:pathData="M54,54 m-29,0 a29,29 0 1,1 58,0 a29,29 0 1,1 -58,0"/>
+
+        <!-- subtle edge highlight -->
+        <path
+            android:strokeColor="#39FF14"
+            android:strokeWidth="1.4"
+            android:strokeLineCap="round"
+            android:pathData="M25,54 a29,29 0 0,1 55,0"
+            android:fillColor="#00000000"/>
+    </group>
+
+    <!-- Metallic depth shadow (bottom-right) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M54,54 m-29,0 a29,29 0 1,1 58,0 a29,29 0 1,1 -58,0"
+        android:fillType="evenOdd"/>
+
+    <path
+        android:fillColor="#39FF14"
+        android:pathData="M76,84 A4,4 0 1,1 76.01,84 Z"
+        android:alpha="0.05"/>
+
+    <!-- Inner metallic shell accent ring -->
+    <path
+        android:strokeColor="#39FF14"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:pathData="M27,54 A27,27 0 0,1 81,54"
+        android:alpha="0.14"
+        android:fillColor="#00000000"/>
+
+    <!-- Eyes: two neon-green glowing circles -->
+    <group android:alpha="0.95">
+        <path
+            android:fillColor="#39FF14"
+            android:pathData="M38,46 A7,7 0 1,1 38,46.01 Z"/>
+        <path
+            android:fillColor="#B6FF9E"
+            android:pathData="M38,46 A3,3 0 1,1 38,46.01 Z"/>
+
+        <path
+            android:fillColor="#39FF14"
+            android:pathData="M70,46 A7,7 0 1,1 70,46.01 Z"/>
+        <path
+            android:fillColor="#B6FF9E"
+            android:pathData="M70,46 A3,3 0 1,1 70,46.01 Z"/>
+    </group>
+
+    <!-- Soft eye glow haloscope -->
+    <path
+        android:fillColor="#39FF14"
+        android:pathData="M38,46 A12,12 0 1,1 38,46.01 Z"
+        android:alpha="0.10"/>
+    <path
+        android:fillColor="#39FF14"
+        android:pathData="M70,46 A12,12 0 1,1 70,46.01 Z"
+        android:alpha="0.10"/>
+
+    <!-- Friendly smiling mouth -->
+    <path
+        android:fillColor="#39FF14"
+        android:pathData="M45,70 A8,5 0 1,0 63,70"
+        android:fillType="evenOdd"/>
+
+    <!-- Small facial structure lines: subtle robotic details -->
+    <path
+        android:strokeColor="#39FF14"
+        android:strokeWidth="1.0"
+        android:strokeLineCap="round"
+        android:pathData="M54,50 L54,56"
+        android:fillColor="#00000000"/>
+
+    <!-- Neck / chassis band -->
+    <path
+        android:fillColor="#17351C"
+        android:pathData="M33,84 L33,80 A21,6 0 0,0 75,80 L75,84 Z"/>
+
+    <!-- Small future mechanical bolts (visual detail) -->
+    <group android:alpha="0.7">
+        <path
+            android:fillColor="#39FF14"
+            android:pathData="M38,78 A1.4,1.4 0 1,1 38,78.01 Z"/>
+        <path
+            android:fillColor="#39FF14"
+            android:pathData="M70,78 A1.4,1.4 0 1,1 70,78.01 Z"/>
+        <path
+            android:fillColor="#39FF14"
+            android:pathData="M54,83 A1.5,1.5 0 1,1 54,83.01 Z"/>
+        <path
+            android:fillColor="#39FF14"
+            android:pathData="M47,84 A1.2,1.2 0 1,1 47,84.01 Z"/>
+        <path
+            android:fillColor="#39FF14"
+            android:pathData="M61,84 A1.2,1.2 0 1,1 61,84.01 Z"/>
+    </group>
+
+    <!-- Friendly embracing mechanical arms -->
+    <group android:alpha="0.9">
+        <!-- Left arm -->
+        <path
+            android:fillColor="#101410"
+            android:pathData="M28,72 Q20,70 18,58 C17,51 20,47 28,49 L30,58 Z"/>
+        <path
+            android:strokeColor="#39FF14"
+            android:strokeWidth="1.1"
+            android:strokeLineCap="round"
+            android:pathData="M30,58 L22,54"
+            android:fillColor="#00000000"/>
+        <path
+            android:fillColor="#39FF14"
+            android:pathData="M22,54 A2.5,2.5 0 1,1 22,54.01 Z"/>
+
+        <!-- Right arm -->
+        <path
+            android:fillColor="#101410"
+            android:pathData="M80,72 Q90,70 92,58 C93,51 90,47 82,49 L80,58 Z"/>
+        <path
+            android:strokeColor="#39FF14"
+            android:strokeWidth="1.1"
+            android:strokeLineCap="round"
+            android:pathData="M80,58 L90,54"
+            android:fillColor="#00000000"/>
+        <path
+            android:fillColor="#39FF14"
+            android:pathData="M90,54 A2.5,2.5 0 1,1 90,54.01 Z"/>
+    </group>
+
+    <!-- Subtle chassis base panel -->
+    <path
+        android:fillColor="#0a0f0c"
+        android:pathData="M34,84 L34,86 A20,8 0 0,0 74,86 L74,84 Z"/>
+
+    <!-- Small vent lines -->
+    <group android:alpha="0.5">
+        <path
+            android:strokeColor="#39FF14"
+            android:strokeWidth="0.8"
+            android:pathData="M42,82 H66"
+            android:fillColor="#00000000"/>
+        <path
+            android:strokeColor="#39FF14"
+            android:strokeWidth="0.8"
+            android:pathData="M46,84 H62"
+            android:fillColor="#00000000"/>
+    </group>
+</vector>

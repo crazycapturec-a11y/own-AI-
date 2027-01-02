@@ -1,0 +1,61 @@
+# LUNA
+
+LUNA is a futuristic Android voice & vision AI assistant with a neon-green OLED interface.
+It controls your phone with your own AI keys: live voice, screen understanding, routines,
+schedules, event triggers, offline wake word, on-device memory and safety rules.
+
+LUNA is an independent fork of [AirPilot](https://github.com/0PeterAdel/airpilot) by Peter Adel
+(Apache License 2.0). All original AirPilot functionality is preserved.
+See [NOTICE](NOTICE) for the required attribution and the list of fork changes.
+
+## Branding
+
+- Theme: Futuristic Black + Neon Green
+- Background `#050505` · Surface `#101410` · Primary accent `#39FF14` · Secondary `#17351C`
+- Text `#F5F5F5` · Secondary text `#858585`
+- Mark: half-moon crescent
+
+## Screens
+
+- **Home** — LUNA mark, animated half-moon orb, assistant status, voice button,
+  Listening / Thinking / Speaking indicators, provider connection pill, quick-access cards,
+  recent interactions.
+- **Assistant** — large animated radial voice visualizer driven by live audio bands,
+  microphone status, state chip, conversation timeline, start/stop voice session.
+- **Automations** — Saved Routines, Scheduled Tasks, Wake Word, Screen LUNA,
+  Event Triggers & Notification Copilot, Record by Demonstration, keep-alive rules.
+- **Memory** — memory master toggle, overview counts, saved facts preview,
+  entry to full Memory Center (facts, playbooks, history).
+- **Settings** — AI provider & models, wake word, Screen LUNA, memory, routines,
+  schedules, keep-alive, permission status (Accessibility, Microphone, Notifications,
+  Battery), widget, updates, About & Credits, replay setup.
+- **Floating HUD** — half-moon branded floating pill with live FFT bars, status label,
+  tappable dock slot, 1-tap Stop, and the floating half-moon pointer.
+
+## Preserved functionality
+
+Gemini Live voice, Smart Vision, Gemini / OpenRouter / Groq / Ollama / OpenAI-compatible
+providers, OpenRouter OAuth, encrypted key storage, wake word ONNX engine, routines and
+record-by-demonstration, task scheduler, event triggers, notification listener, Screen LUNA
+spotlight, memory system, accessibility control, keep-alive services, existing databases
+and preference keys.
+
+## Build
+
+Requirements: JDK 21, Android SDK (compileSdk 37, build-tools 37).
+
+```bash
+./gradlew assembleDebug        # APK -> app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest    # JVM unit tests
+./gradlew assembleRelease      # unsigned/minified release build
+```
+
+Create `local.properties` with `sdk.dir=/path/to/android-sdk` if Android Studio does not
+create it for you.
+
+## License & attribution
+
+- Code: Apache License 2.0 ([LICENSE](LICENSE)).
+- Attribution: keep [NOTICE](NOTICE) and per-file `SPDX` headers. Cite AirPilot with a link
+  to https://github.com/0PeterAdel/airpilot in docs and the About screen.
+- Trademark: do not use the AirPilot name or logos for fork branding.

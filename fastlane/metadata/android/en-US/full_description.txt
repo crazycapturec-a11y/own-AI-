@@ -1,0 +1,11 @@
+AirPilot is a privacy-first, open-source Android (11–16) voice and screen AI agent that runs with your own free or paid AI providers — no subscription, no proxy server, and 0 trackers.
+
+Highlights (v1.5.0):
+• Zero-Prompt Voice & Screen Control: real-time bidirectional Gemini Live voice with AccessibilityService takeScreenshot() — no recording permission popup and no conflict with your phone's screen recorder.
+• Offline Wake Word & Voice Match: on-device Silero VAD v5 + 96-D speech embeddings with custom Arabic or English wake phrases and speaker verification.
+• Screen AirPilot Overlay: isolated floating bar above any app to Summarize, Translate, Draft Reply, or Extract data without leaving the screen, unified with AirPilot Live.
+• Saved Routines & Record by Demonstration: describe a routine in AI chat (with Test Plan) or record your taps once; replays offline in <1s at 0 tokens with 4-tier AI self-healing when layouts change. Share routines as .airpilot recipes (airpilot://routine).
+• Scheduled Tasks & Event Triggers: automate by time or by event (charging, Wi-Fi, Bluetooth, or matching notifications).
+• Notification Copilot: optional RAM-only notification buffer for reading and quick-replying via RemoteInput, with automatic banking and OTP exclusion.
+• Zero-Key First 60 Seconds: offline routines and instant device commands work immediately without an API key; connect Google Gemini Free Tier, OpenRouter (:free models with 1-tap OAuth PKCE), Groq, local Ollama, or any OpenAI-compatible endpoint whenever you're ready.
+• Turbo Speed Engine & Local Memory: fast Arabic/English app launching, deep-links, Anti-Loop recovery, SQLite playbooks and preferences, Pure OLED UI, native Arabic RTL, Always-Ready Xiaomi/HyperOS reliability, and Apache 2.0 licensing.

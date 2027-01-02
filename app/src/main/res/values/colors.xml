@@ -1,0 +1,15 @@
+<resources>
+    <color name="bg_primary">#050505</color>
+    <color name="bg_surface">#101410</color>
+    <color name="bg_surface_alt">#161C17</color>
+    <color name="border_subtle">#1E2A21</color>
+    <color name="accent_primary">#39FF14</color>
+    <color name="accent_cyan">#B6FF9E</color>
+    <color name="cta_fill">#39FF14</color>
+    <color name="cta_ink">#050505</color>
+    <color name="status_ok">#39FF14</color>
+    <color name="status_warn">#D9A11A</color>
+    <color name="status_stop">#F04444</color>
+    <color name="text_primary">#F5F5F5</color>
+    <color name="text_secondary">#858585</color>
+</resources>

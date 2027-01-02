@@ -1,0 +1,47 @@
+AirPilot
+Copyright 2026 Peter Adel / AirPilot Contributors
+
+Official Repository: https://github.com/0PeterAdel/airpilot
+Official Website:    https://0peteradel.github.io/airpilot/
+License:             Apache License, Version 2.0 (see LICENSE)
+
+ATTRIBUTION NOTICE (Apache License 2.0, Section 4(d))
+Any redistribution of AirPilot source code, compiled binaries, or derivative
+and modified works must retain this NOTICE file in full and include a readable
+attribution credit naming "AirPilot" and linking to the official repository
+(https://github.com/0PeterAdel/airpilot) in accompanying documentation, release
+notes, and/or an About or third-party-notices screen wherever such notices
+ordinarily appear.
+
+TRADEMARK NOTICE (Apache License 2.0, Section 6)
+The Apache License 2.0 does not grant permission to use the trade names,
+trademarks, service marks, or logos of "AirPilot" (including the AirPilot Orb
+and rounded glider cursor marks) to endorse, brand, or redistribute forks or
+derivative products without prior written permission from the project owner,
+except as required for reasonable and customary attribution describing the
+origin of the Work.
+
+For third-party runtime dependency notices, see THIRD_PARTY_NOTICES.md.
+
+────────────────────────────────────────────────────────────────────────────
+LUNA FORK NOTICE (Apache License 2.0, Section 4(b) — changes indicated)
+
+LUNA is a derivative work (fork) of AirPilot, distributed under the same
+Apache License, Version 2.0. The original AirPilot code, architecture,
+functionality and integrations are preserved.
+
+Modifications made in this fork:
+- Rebranded the application to "LUNA" (name, package io.luna.android,
+  launcher icon, notification and deep-link labels). The AirPilot name,
+  orb logo and glider cursor logos are not used for LUNA branding.
+- New neon-green OLED visual design system (#050505 / #101410 / #39FF14).
+- New 5-tab bottom navigation: Home, Assistant, Automations, Memory, Settings.
+- New LUNA Home dashboard, Assistant voice visualizer screen, Automation
+  Center, Memory Center tab, Settings hub and half-moon floating HUD branding.
+- Removed the Arabic localization resources (res/values-ar); bilingual voice
+  and command functionality is unchanged.
+- Disabled the original AirPilot mandatory in-app update feed (a fork build
+  must not install the upstream APK).
+
+Original code copyright 2026 Peter Adel / AirPilot Contributors.
+LUNA fork changes copyright 2026 LUNA contributors.
