@@ -4,6 +4,13 @@ plugins {
     id("com.android.application")
 }
 
+// Extra ABIs can be added for emulators, e.g.
+// ./gradlew assembleRelease -Pluna.abis=arm64-v8a,armeabi-v7a,x86_64,x86
+val lunaAbis = (providers.gradleProperty("luna.abis").orNull ?: "arm64-v8a,armeabi-v7a")
+    .split(",")
+    .map { it.trim() }
+    .filter { it.isNotEmpty() }
+
 android {
     namespace = "io.luna.android"
     compileSdk = 37
@@ -20,7 +27,7 @@ android {
         versionName = "1.7.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            abiFilters += lunaAbis
         }
     }
 
