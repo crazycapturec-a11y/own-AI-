@@ -61,6 +61,18 @@ Requirements: JDK 21, Android SDK (compileSdk 37, build-tools 37).
 Create `local.properties` with `sdk.dir=/path/to/android-sdk` if Android Studio does not
 create it for you.
 
+Extra native libraries (for Intel Mac emulators) can be added with a Gradle property:
+
+```bash
+./gradlew assembleRelease -Pluna.abis=arm64-v8a,armeabi-v7a,x86_64,x86
+```
+
+## Run on a Mac (macOS 12+)
+
+LUNA runs on a Mac inside the Android Emulator. See [docs/RUN-ON-MACOS.md](docs/RUN-ON-MACOS.md)
+or run `bash scripts/luna-mac.sh`. The release page has a universal APK
+(`LUNA-1.7.3-mac.apk`) with ARM and x86/x86_64 libraries.
+
 ## License & attribution
 
 - Code: Apache License 2.0 ([LICENSE](LICENSE)).
