@@ -4,6 +4,7 @@
 
 package io.luna.android.overlay
 
+import android.animation.ValueAnimator
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.PixelFormat
@@ -21,18 +22,24 @@ import android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
 import android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
 import android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
 import android.view.WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+import android.view.animation.Interpolator
+import android.view.animation.PathInterpolator
 import android.widget.FrameLayout
 import android.widget.TextView
 import io.luna.android.R
 import io.luna.android.service.ControlAccessibilityService
 import io.luna.android.ui.MainActivity
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
- * Coordinates AirPilot's Accessibility overlay windows:
- * the ORION floating robot icon (the only persistent floating control), transient glider
- * cursor while pointing, highlight ink rings, reply capsule, opt-in draggable OLED Answer
- * Card, and confirmation card.
+ * Coordinates LUNA's Accessibility overlay windows:
+ * - the single persistent ORION floating robot (the only touchable overlay),
+ * - transient ink highlights and status banners,
+ * - opt-in draggable OLED Answer Card and confirmation card.
+ *
+ * There is no separate cursor window: ORION itself glides to a safe perch near each
+ * tap/swipe, looks toward the action point and reacts while the gesture runs.
  */
 class OverlayManager(
     private val service: ControlAccessibilityService,
@@ -49,12 +56,25 @@ class OverlayManager(
     private val safeTop = windowMgr.maximumWindowMetrics.windowInsets
         .getInsetsIgnoringVisibility(WindowInsets.Type.statusBars() or WindowInsets.Type.displayCutout())
         .top
-    private val orionSize = px(84)
+    private val safeBottom = maxOf(px(24), windowMgr.maximumWindowMetrics.windowInsets
+        .getInsetsIgnoringVisibility(WindowInsets.Type.navigationBars())
+        .bottom + px(8))
+    private val orionSize = px(88)
+    private val maxOrionX = (screenWidth - orionSize).coerceAtLeast(0).toFloat()
+    private val minOrionY = safeTop.toFloat()
+    private val maxOrionY = (screenHeight - orionSize - safeBottom).coerceAtLeast(safeTop).toFloat()
+    private val perchMargin = px(12)
+
+    private val fluidEase: Interpolator = PathInterpolator(0.22f, 1f, 0.36f, 1f)
 
     private val inkCanvas = InkView(service)
-    private val cursorOverlay = PointerView(service)
     private val statusBanner = BannerView(service, displayDurationMs = announcementMs)
     val confirm = ConfirmOverlay(service)
+
+    private var orionPressed = false
+    private var orionX = 0f
+    private var orionY = 0f
+    private var orionMotion: ValueAnimator? = null
 
     private val orion = OrionBallView(service).apply {
         setListener(object : OrionBallView.Listener {
@@ -62,8 +82,21 @@ class OverlayManager(
                 openVoiceAssistant()
             }
 
+            override fun onDragStart() {
+                orionMotion?.cancel()
+            }
+
             override fun onDragBy(dx: Float, dy: Float) {
                 moveOrionBy(dx, dy)
+            }
+
+            override fun onDragEnd(velocityX: Float, velocityY: Float) {
+                settleOrionAfterDrag(velocityX, velocityY)
+            }
+
+            override fun onPressChanged(pressed: Boolean) {
+                orionPressed = pressed
+                if (pressed) orionMotion?.cancel()
             }
         })
     }
@@ -85,18 +118,18 @@ class OverlayManager(
     }
 
     init {
-        cursorOverlay.setSafeTop(safeTop)
         // Window 1: ink highlights & status banner (non-touchable).
         windowMgr.addView(passthroughRoot, makeParams(MATCH_PARENT, MATCH_PARENT, FLAG_NOT_TOUCHABLE or FLAG_KEEP_SCREEN_ON))
-        // Window 2: glider cursor, visible only while the assistant points or drags (non-touchable).
-        windowMgr.addView(cursorOverlay, makeParams(MATCH_PARENT, MATCH_PARENT, FLAG_NOT_TOUCHABLE))
-        // Window 3: ORION floating robot icon (the only persistent floating control; touchable for tap + drag).
+        // Window 2: ORION floating robot (the only persistent floating control; touchable for tap + drag).
         val params = makeParams(orionSize, orionSize, 0).apply {
             gravity = Gravity.TOP or Gravity.START
-            x = (screenWidth - orionSize).coerceAtLeast(0)
-            y = ((screenHeight * 0.62f).toInt() - orionSize / 2).coerceIn(safeTop + px(56), (screenHeight - orionSize - px(24)).coerceAtLeast(safeTop + px(56)))
+            x = maxOrionX.roundToInt()
+            y = ((screenHeight * 0.62f).toInt() - orionSize / 2)
+                .coerceIn(minOrionY.toInt() + px(32), maxOrionY.toInt().coerceAtLeast(minOrionY.toInt() + px(32)))
         }
         orionParams = params
+        orionX = params.x.toFloat()
+        orionY = params.y.toFloat()
         runCatching { windowMgr.addView(orion, params) }
     }
 
@@ -104,30 +137,82 @@ class OverlayManager(
         orion.setMode(mode)
     }
 
-    private fun moveOrionBy(dx: Float, dy: Float) {
+    internal fun isOrionPressed(): Boolean = orionPressed
+
+    private fun clampOrionX(value: Float): Float = value.coerceIn(0f, maxOrionX)
+
+    private fun clampOrionY(value: Float): Float = value.coerceIn(minOrionY, maxOrionY)
+
+    private fun applyOrionPosition() {
         val p = orionParams ?: return
-        p.x = (p.x + dx.toInt()).coerceIn(0, (screenWidth - orionSize).coerceAtLeast(0))
-        p.y = (p.y + dy.toInt()).coerceIn(safeTop, (screenHeight - orionSize - px(48)).coerceAtLeast(safeTop))
+        val nx = orionX.roundToInt()
+        val ny = orionY.roundToInt()
+        if (p.x == nx && p.y == ny) return
+        p.x = nx
+        p.y = ny
         if (orion.parent != null) {
             runCatching { windowMgr.updateViewLayout(orion, p) }
         }
     }
 
+    private fun animateOrionTo(targetX: Float, targetY: Float, durationMs: Long, interpolator: Interpolator) {
+        val ex = clampOrionX(targetX)
+        val ey = clampOrionY(targetY)
+        orionMotion?.cancel()
+        val sx = orionX
+        val sy = orionY
+        if (!ValueAnimator.areAnimatorsEnabled() || durationMs <= 0L || (abs(ex - sx) < 0.5f && abs(ey - sy) < 0.5f)) {
+            orionX = ex
+            orionY = ey
+            applyOrionPosition()
+            return
+        }
+        orionMotion = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = durationMs
+            this.interpolator = interpolator
+            addUpdateListener {
+                val f = it.animatedValue as Float
+                orionX = sx + (ex - sx) * f
+                orionY = sy + (ey - sy) * f
+                applyOrionPosition()
+            }
+            start()
+        }
+    }
+
+    private fun moveOrionBy(dx: Float, dy: Float) {
+        orionX = clampOrionX(orionX + dx)
+        orionY = clampOrionY(orionY + dy)
+        applyOrionPosition()
+    }
+
+    private fun settleOrionAfterDrag(velocityX: Float, velocityY: Float) {
+        val predictedCenterX = orionX + orionSize / 2f + velocityX.coerceIn(-5000f, 5000f) * 0.08f
+        val targetX = if (predictedCenterX < screenWidth / 2f) 0f else maxOrionX
+        val targetY = clampOrionY(orionY + velocityY.coerceIn(-4000f, 4000f) * 0.06f)
+        animateOrionTo(targetX, targetY, 320L, fluidEase)
+    }
+
+    /** Returns true while the user is actively pressing or dragging the ORION robot. */
+    fun isRobotPressed(): Boolean = orionPressed
+
     fun setPillState(@Suppress("UNUSED_PARAMETER") label: String, accentColor: Int = 0xff39ff14.toInt()) {
-        cursorOverlay.setAccentColor(accentColor)
+        orion.setTint(accentColor)
     }
 
-    fun setCursorBusy(busy: Boolean) {
-        cursorOverlay.setBusy(busy)
-    }
-
-    fun returnCursorToDock() {
-        cursorOverlay.returnToDockNow()
+    /** Yields to a human touch: ORION settles on the nearest screen edge without jumping on top of the user. */
+    fun onHumanTouch() {
+        if (orionPressed) return
+        val centerX = orionX + orionSize / 2f
+        val targetX = if (centerX < screenWidth / 2f) 0f else maxOrionX
+        animateOrionTo(targetX, clampOrionY(orionY), 300L, fluidEase)
+        orion.clearGaze()
     }
 
     private fun openVoiceAssistant() {
         // Show the listening animation right away, then open the voice assistant interface.
         orion.setMode(OrionBallView.Mode.LISTENING)
+        orion.pulseReaction(1f)
         runCatching {
             val intent = Intent(service, MainActivity::class.java)
                 .putExtra(MainActivity.EXTRA_OPEN_VOICE, true)
@@ -141,7 +226,7 @@ class OverlayManager(
     }
 
     fun connected(@Suppress("UNUSED_PARAMETER") voice: Boolean) {
-        cursorOverlay.setAccentColor(0xff39ff14.toInt())
+        orion.setTint(0xff39ff14.toInt())
     }
 
     fun announce(message: String): Boolean {
@@ -203,6 +288,9 @@ class OverlayManager(
 
     fun highlight(x: Float, y: Float, radius: Float = 36f, label: String = "", colorHex: String = "#39ff14"): Boolean {
         if (!passthroughRoot.isAttachedToWindow) return false
+        val cx = orionX + orionSize / 2f
+        val cy = orionY + orionSize * 0.48f
+        orion.focusOn((x - cx) / (orionSize * 0.5f), (y - cy) / (orionSize * 0.5f), holdMs = 1500L)
         return inkCanvas.addHighlight(x, y, radius, label, colorHex)
     }
 
@@ -211,24 +299,58 @@ class OverlayManager(
         statusBanner.dismiss()
     }
 
+    /** Glides ORION to a safe perch near a tap point and makes it look at the target. */
     fun point(x: Float, y: Float, press: Boolean, travelMs: Long = 65L) {
-        cursorOverlay.point(x, y, press, travelMs)
+        if (orion.parent == null) return
+        val perch = orionPerchFor(
+            targetX = x,
+            targetY = y,
+            orionSize = orionSize,
+            screenWidth = screenWidth,
+            screenHeight = screenHeight,
+            minY = minOrionY.toInt(),
+            maxY = maxOrionY.toInt(),
+            marginPx = perchMargin,
+        )
+        val duration = maxOf(travelMs, if (press) 190L else 150L).coerceIn(140L, 380L)
+        animateOrionTo(perch.x.toFloat(), perch.y.toFloat(), duration, fluidEase)
+        val cx = perch.x + orionSize / 2f
+        val cy = perch.y + orionSize * 0.48f
+        orion.focusOn((x - cx) / (orionSize * 0.5f), (y - cy) / (orionSize * 0.5f), holdMs = 1500L)
+        orion.pulseReaction(if (press) 0.9f else 0.4f)
     }
 
+    /** Glides ORION near the end of a swipe and keeps its eyes on the motion target. */
     fun drag(fromX: Float, fromY: Float, toX: Float, toY: Float, durationMs: Long = 200L) {
-        cursorOverlay.drag(fromX, fromY, toX, toY, durationMs)
+        if (orion.parent == null) return
+        val perch = orionPerchFor(
+            targetX = toX,
+            targetY = toY,
+            orionSize = orionSize,
+            screenWidth = screenWidth,
+            screenHeight = screenHeight,
+            minY = minOrionY.toInt(),
+            maxY = maxOrionY.toInt(),
+            marginPx = perchMargin,
+        )
+        val duration = (durationMs + 120L).coerceIn(180L, 420L)
+        animateOrionTo(perch.x.toFloat(), perch.y.toFloat(), duration, fluidEase)
+        val cx = perch.x + orionSize / 2f
+        val cy = perch.y + orionSize * 0.48f
+        orion.focusOn((toX - cx) / (orionSize * 0.5f), (toY - cy) / (orionSize * 0.5f), holdMs = 1500L)
+        orion.pulseReaction(0.55f)
     }
 
     fun targetChanged(available: Boolean) {
         inkCanvas.clear()
         statusBanner.dismiss()
-        if (!available) cursorOverlay.targetChanged(false)
+        if (!available) orion.clearGaze()
     }
 
     fun showEndPill(message: String): Boolean {
         if (ControlAccessibilityService.instance !== service || passthroughRoot.parent == null) return false
         close()
-        val glider = service.getDrawable(R.drawable.ic_cursor)?.apply { setBounds(0, 0, px(18), px(18)) }
+        val glider = service.getDrawable(R.drawable.ic_luna_mark)?.apply { setBounds(0, 0, px(18), px(18)) }
         val pill = TextView(service).apply {
             text = message
             setTextColor(Color.WHITE)
@@ -256,6 +378,9 @@ class OverlayManager(
     }
 
     override fun close() {
+        orionMotion?.cancel()
+        orionMotion = null
+        orionPressed = false
         runCatching { confirm.dismiss() }
         if (orion.parent != null) {
             runCatching { windowMgr.removeViewImmediate(orion) }
@@ -264,10 +389,6 @@ class OverlayManager(
         VoiceLevels.reset()
         inkCanvas.clear()
         statusBanner.dismiss()
-        cursorOverlay.hide()
-        if (cursorOverlay.parent != null) {
-            runCatching { windowMgr.removeViewImmediate(cursorOverlay) }
-        }
         if (passthroughRoot.parent != null) {
             runCatching { windowMgr.removeViewImmediate(passthroughRoot) }
         }

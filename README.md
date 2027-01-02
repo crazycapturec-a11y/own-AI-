@@ -29,8 +29,11 @@ See [NOTICE](NOTICE) for the required attribution and the list of fork changes.
 - **Settings** — AI provider & models, wake word, Screen LUNA, memory, routines,
   schedules, keep-alive, permission status (Accessibility, Microphone, Notifications,
   Battery), widget, updates, About & Credits, replay setup.
+- **ORION companion** — animated floating robot, the only floating control. Tap to open
+the assistant, drag to move it, and watch it react while it listens, thinks, speaks,
+acts on screen and reports errors. It glides to a safe spot near each tap or swipe.
 - **Floating HUD** — half-moon branded floating pill with live FFT bars, status label,
-  tappable dock slot, 1-tap Stop, and the floating half-moon pointer.
+tappable dock slot and 1-tap Stop.
 
 ## Preserved functionality
 
@@ -39,6 +42,11 @@ providers, OpenRouter OAuth, encrypted key storage, wake word ONNX engine, routi
 record-by-demonstration, task scheduler, event triggers, notification listener, Screen LUNA
 spotlight, memory system, accessibility control, keep-alive services, existing databases
 and preference keys.
+
+## Guide & GitHub
+
+- User guide (English · தமிழ் · සිංහල): [docs/LUNA-User-Guide-EN-TA-SI.pdf](docs/LUNA-User-Guide-EN-TA-SI.pdf)
+- Star LUNA on GitHub from **Settings → About → Enjoying LUNA?** or the overflow menu.
 
 ## Build
 

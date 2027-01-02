@@ -53,7 +53,7 @@ internal class FloatingHudPill(
         // Subtle half-moon watermark behind the floating LUNA mark.
         addView(
             android.widget.ImageView(context).apply {
-                setImageResource(R.drawable.ic_cursor)
+                setImageResource(R.drawable.ic_luna_mark)
                 alpha = 0.28f
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             },

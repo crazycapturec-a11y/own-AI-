@@ -215,7 +215,7 @@ class SpotlightCopilotActivity : ComponentActivity() {
         }
         header.addView(
             ImageView(this).apply {
-                setImageResource(R.drawable.ic_cursor)
+                setImageResource(R.drawable.ic_luna_mark)
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             },
             LinearLayout.LayoutParams(UiKit.dp(this, 16), UiKit.dp(this, 16)).apply {

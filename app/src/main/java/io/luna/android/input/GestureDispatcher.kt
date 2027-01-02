@@ -21,7 +21,7 @@ import kotlin.coroutines.resume
 
 /**
  * Dispatches rootless Android touch gestures (tap, long press, swipe, drag)
- * synchronized with AirPilot's floating cursor overlay.
+ * synchronized with LUNA's ORION companion overlay, which glides near each action point.
  */
 class GestureDispatcher(
     private val service: ControlAccessibilityService,

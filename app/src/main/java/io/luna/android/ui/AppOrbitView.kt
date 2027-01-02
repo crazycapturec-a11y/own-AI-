@@ -26,7 +26,7 @@ import kotlin.math.sin
 internal class AppOrbitView(context: Context) : View(context) {
     private val density = resources.displayMetrics.density
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val centerIcon = context.getDrawable(R.drawable.ic_cursor)
+    private val centerIcon = context.getDrawable(R.drawable.ic_luna_mark)
     private val appIcons: List<Drawable> = loadLaunchableIcons(context, max = 8)
     private var angle = 0f
 
@@ -138,7 +138,7 @@ internal class AppOrbitView(context: Context) : View(context) {
             .take(max)
             .mapNotNull { runCatching { it.loadIcon(pm) }.getOrNull() }
         if (loaded.size >= 4) return loaded
-        val fallback = requireNotNull(context.getDrawable(R.drawable.ic_cursor))
+        val fallback = requireNotNull(context.getDrawable(R.drawable.ic_luna_mark))
         return List(6) { fallback }
     }
 }

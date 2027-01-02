@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.7.3 (GitHub star card, ORION 2.0 & trilingual guide)
+- **GitHub star card**: Settings → About now has a Play Store style card with 5 stars and a **★ Star LUNA on GitHub** button, plus a **Star LUNA on GitHub** item in the overflow menu. Opens `github.com/crazycapturec-a11y/own-AI-`.
+- **Cursor removed**: deleted `PointerView`, cursor drawables and cursor window calls. ORION is now the only floating control.
+- **ORION 2.0 reactions**: smooth frame-rate independent motion, blinking, gaze tracking, live speaking mouth from `VoiceLevels`, listening sonar rings, thinking orbit dots, acting focus brackets, error worried eyes with amber shake, tap pulse rings, drag squash and edge fling. ORION glides to a safe spot next to each tap or swipe and never covers the target.
+- **Trilingual user guide**: 11-page PDF in English, Tamil (தமிழ்) and Sinhala (සිංහල), attached to the release and stored in `docs/LUNA-User-Guide-EN-TA-SI.pdf`.
+- **Tests**: 143 unit tests pass, including new `OrionCompanionTest` checks for mode mapping and safe ORION perch positions.
+
 ## v1.2.0 (Turbo Speed Engine, Modular App Skills & Slow-Network Resilience)
 - **Adaptive Frame Pipeline & Event-Driven UI Settle (`PR #23`)**: Lowered default capture to `720p/Q58` with in-place `512p/Q42` low-bandwidth downscaling (zero Android 14+ `MediaProjection` restarts), zero-GC bitmap reuse, 64-point luma change detection, guaranteed fresh `captureFreshFrame()`, 40 ms `AudioStreamer` chunks, `NetworkQualityMonitor`, `ControlAccessibilityService.awaitUiSettle`, and `GeminiLiveTransport` 48 KB WebSocket backpressure guard + `MEDIA_RESOLUTION_LOW` + `contextWindowCompression` + fast `450ms` VAD + safe minimal-setup fallback + exponential-backoff reconnect.
 - **Compound Macro Tools, Deep-Links & Modular Android Skills (`PR #24`)**: Added `tap_and_type`, `search_in_app` (direct deep-links for YouTube, Maps, Play Store, Web + local search macro for other apps), `scroll_to_text`, `run_steps` (batching up to 4 micro-actions in Gemini Live), `device_shortcut` (`set_timer`/`set_alarm` with normal `SET_ALARM` permission, safe `open_dialer` prefill, `media_control`), lazy per-app `AppSkillsRegistry` + OEM hints, priority-ranked `UiTreeExtractor` + `TreeConfidence`, and expanded bilingual Arabic/English `InstantCommands` v2.

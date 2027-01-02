@@ -11,5 +11,5 @@
         android:contentDescription="@string/widget_name"
         android:padding="12dp"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_widget_cursor" />
+        android:src="@drawable/ic_luna_mark" />
 </FrameLayout>

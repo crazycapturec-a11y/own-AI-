@@ -91,7 +91,7 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_AUTO_START = "auto_start"
         const val EXTRA_STAY_IN_APP = "stay_in_app"
         const val EXTRA_OPEN_VOICE = "open_voice"
-        private const val GITHUB_URL = "https://github.com/0PeterAdel/airpilot"
+        private const val LUNA_GITHUB_URL = "https://github.com/crazycapturec-a11y/own-AI-"
     }
 
     private enum class Stage { WELCOME, ACCESS, HOME }
@@ -2225,6 +2225,7 @@ class MainActivity : ComponentActivity() {
         )
 
         col.addView(sectionLabel("About"))
+        col.addView(buildStarCard())
         addHubRow(
             col,
             hubRow(
@@ -2265,6 +2266,76 @@ class MainActivity : ComponentActivity() {
             },
         )
         return scroll.also { it.addView(col, MATCH_PARENT, WRAP_CONTENT) }
+    }
+
+    /** Play Store style "rate us" card, pointing to the LUNA GitHub repository star button. */
+    private fun buildStarCard(): LinearLayout {
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            isClickable = true
+            isFocusable = true
+            background = UiKit.roundedBg(this@MainActivity, 0xff0b1a10.toInt(), 20, 0x5539ff14)
+            setPadding(UiKit.dp(this@MainActivity, 16), UiKit.dp(this@MainActivity, 14), UiKit.dp(this@MainActivity, 16), UiKit.dp(this@MainActivity, 14))
+            layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply {
+                bottomMargin = UiKit.dp(this@MainActivity, 12)
+            }
+            setOnClickListener { openLunaOnGitHub() }
+        }
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        header.addView(
+            ImageView(this).apply {
+                setImageResource(R.drawable.ic_star)
+                imageTintList = ColorStateList.valueOf(UiKit.ACCENT)
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            },
+            LinearLayout.LayoutParams(UiKit.dp(this@MainActivity, 24), UiKit.dp(this@MainActivity, 24)).apply {
+                marginEnd = UiKit.dp(this@MainActivity, 10)
+            },
+        )
+        val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        texts.addView(
+            UiKit.sectionTitle(this@MainActivity, getString(R.string.star_luna_title)).apply {
+                textSize = 15.5f
+                setPadding(0, 0, 0, 0)
+            },
+        )
+        texts.addView(
+            UiKit.caption(this@MainActivity, getString(R.string.star_luna_sub)).apply {
+                textSize = 12f
+                setPadding(0, UiKit.dp(this@MainActivity, 2), 0, 0)
+            },
+        )
+        header.addView(texts, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        card.addView(header, MATCH_PARENT, WRAP_CONTENT)
+
+        val stars = TextView(this).apply {
+            text = "★ ★ ★ ★ ★"
+            setTextColor(UiKit.ACCENT)
+            textSize = 20f
+            letterSpacing = 0.08f
+            includeFontPadding = false
+            setPadding(0, UiKit.dp(this@MainActivity, 10), 0, UiKit.dp(this@MainActivity, 8))
+        }
+        card.addView(stars, MATCH_PARENT, WRAP_CONTENT)
+
+        val button = UiKit.pillButton(this, getString(R.string.star_luna_button), primary = true).apply {
+            textSize = 14f
+            minHeight = UiKit.dp(this@MainActivity, 46)
+            setOnClickListener { openLunaOnGitHub() }
+        }
+        card.addView(button, MATCH_PARENT, WRAP_CONTENT)
+        return card
+    }
+
+    private fun openLunaOnGitHub() {
+        runCatching {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(LUNA_GITHUB_URL)))
+        }.onFailure {
+            Toast.makeText(this, LUNA_GITHUB_URL, Toast.LENGTH_LONG).show()
+        }
     }
 
     // ─────────────────── Live status helpers ───────────────────
@@ -2521,13 +2592,14 @@ class MainActivity : ComponentActivity() {
             title = "About LUNA",
             message = "LUNA is an independent fork of AirPilot (Apache License 2.0) by Peter Adel, " +
                 "redesigned with a new LUNA interface, branding and navigation.\n\n" +
+                "LUNA on GitHub: github.com/crazycapturec-a11y/own-AI-\n" +
                 "Original project: github.com/0PeterAdel/airpilot\n" +
                 "License: Apache 2.0 — see the NOTICE file for attribution.\n\n" +
                 "All original AI, voice, vision, automation, memory, wake-word and accessibility " +
                 "features are preserved.",
-            confirmLabel = "Open AirPilot on GitHub",
+            confirmLabel = "Open LUNA on GitHub",
             cancelLabel = "Close",
-            onConfirm = { runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL))) } },
+            onConfirm = { openLunaOnGitHub() },
         )
     }
 
@@ -2559,7 +2631,7 @@ class MainActivity : ComponentActivity() {
         )
         val footerItems = listOf(
             DarkSheets.GridOption("check_update", R.drawable.ic_menu_update, "v$currentVer"),
-            DarkSheets.GridOption("github", R.drawable.ic_menu_code, "AirPilot on GitHub"),
+            DarkSheets.GridOption("github", R.drawable.ic_star, getString(R.string.menu_github)),
         )
         DarkSheets.showGridMenuSheet(
             this,
@@ -2591,7 +2663,7 @@ class MainActivity : ComponentActivity() {
                     triedAccessibility = false
                     showStage(Stage.WELCOME)
                 }
-                "github" -> runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL))) }
+                "github" -> openLunaOnGitHub()
             }
         }
     }

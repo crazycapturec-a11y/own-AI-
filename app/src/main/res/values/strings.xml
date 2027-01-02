@@ -58,7 +58,10 @@
     <string name="menu_keep_alive_sub">Autostart &amp; battery unrestricted</string>
     <string name="menu_widget">Add Widget to Home</string>
     <string name="menu_replay_setup">Replay setup</string>
-    <string name="menu_github">GitHub repository</string>
+    <string name="menu_github">Star LUNA on GitHub</string>
+    <string name="star_luna_title">Enjoying LUNA?</string>
+    <string name="star_luna_sub">Give LUNA a star on GitHub. It helps more people find the project.</string>
+    <string name="star_luna_button">★ Star LUNA on GitHub</string>
 
     <!-- Guide labels -->
     <string name="guide_app_info">App info</string>

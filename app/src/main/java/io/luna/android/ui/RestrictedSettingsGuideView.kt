@@ -35,7 +35,7 @@ internal class RestrictedSettingsGuideView(context: Context) : View(context) {
     private val offLabel = context.getString(R.string.guide_off)
     private val stepInfoCaption = context.getString(R.string.guide_step_info)
     private val stepAccessCaption = context.getString(R.string.guide_step_access)
-    private val appIcon = context.getDrawable(R.drawable.ic_cursor)
+    private val appIcon = context.getDrawable(R.drawable.ic_luna_mark)
 
     private var progress = 0f
     private val animator = ValueAnimator.ofFloat(0f, 4f).apply {

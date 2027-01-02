@@ -57,7 +57,7 @@ internal class BannerView(
         if (!compact) {
             addView(
                 ImageView(context).apply {
-                    setImageResource(R.drawable.ic_cursor)
+                    setImageResource(R.drawable.ic_luna_mark)
                     importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
                 },
                 LayoutParams(px(18), px(18)).apply { marginEnd = px(8) },

@@ -477,7 +477,6 @@ class AgentForegroundService : Service() {
         }
         ov.connected(voice = false)
         ov.targetChanged(true)
-        ov.setCursorBusy(true)
         ov.setPillState(getString(R.string.working), 0xff39ff14.toInt())
         _status.value = getString(R.string.working)
 
@@ -511,7 +510,7 @@ class AgentForegroundService : Service() {
             val result = try {
                 brain.runSmartVisionTask(task, provider, thinking)
             } finally {
-                main.post { ov.setCursorBusy(false) }
+                main.post { ov.onHumanTouch() }
             }
             pulseJob.cancel()
             VoiceLevels.reset()
@@ -630,7 +629,6 @@ class AgentForegroundService : Service() {
                         if (!isFinal) delay(LiveTranscriptFastPath.DEBOUNCE_MS)
                         val action = fastPath.tryMatchCandidate(utterance, isFinal) ?: return@launch
                         main.post {
-                            ov.setCursorBusy(true)
                             ov.setPillState("⚡ Instant…", 0xff39ff14.toInt())
                         }
                         try {
@@ -638,7 +636,6 @@ class AgentForegroundService : Service() {
                         } finally {
                             main.post {
                                 if (active === this@AgentForegroundService) {
-                                    ov.setCursorBusy(false)
                                     ov.setPillState(getString(R.string.listening), 0xff39ff14.toInt())
                                 }
                             }
@@ -653,14 +650,12 @@ class AgentForegroundService : Service() {
                     audioStreamer?.flushPlayback()
                     VoiceLevels.reset()
                     clearSpeaking()
-                    main.post { ov.setCursorBusy(false) }
                 }
 
                 override fun onToolCall(callId: String, name: String, args: JSONObject) {
                     fastPathJob?.cancel()
                     fastPath.reset()
                     main.post {
-                        ov.setCursorBusy(true)
                         ov.setPillState("Acting…", 0xff39ff14.toInt())
                     }
                     scope.launch {
@@ -670,7 +665,6 @@ class AgentForegroundService : Service() {
                         } finally {
                             main.post {
                                 if (active === this@AgentForegroundService) {
-                                    ov.setCursorBusy(false)
                                     ov.setPillState(getString(R.string.listening), 0xff39ff14.toInt())
                                 }
                             }
@@ -699,10 +693,12 @@ class AgentForegroundService : Service() {
 
     fun onHumanTouchTakeover() {
         if (active !== this) return
-        // Immediately stop assistant audio playback and politely yield the cursor when the user touches the screen.
+        // Tapping or dragging ORION is a user control action, not a takeover of another app.
+        if (overlay?.isOrionPressed() == true) return
+        // Immediately stop assistant audio playback and politely move ORION to the screen edge when the user touches the screen.
         audioStreamer?.flushPlayback()
         if (activeGestures?.isDispatching() != true) {
-            main.post { overlay?.returnCursorToDock() }
+            main.post { overlay?.onHumanTouch() }
         }
         if (liveTransport == null) {
             orchestrator?.cancel()

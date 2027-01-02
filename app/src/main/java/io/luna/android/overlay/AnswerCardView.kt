@@ -211,7 +211,7 @@ internal class AnswerCardView(
         }
         header.addView(
             ImageView(context).apply {
-                setImageResource(R.drawable.ic_cursor)
+                setImageResource(R.drawable.ic_luna_mark)
                 importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
             },
             LayoutParams(px(15), px(15)).apply { marginEnd = px(7) },

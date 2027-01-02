@@ -16,8 +16,8 @@ android {
         applicationId = "io.luna.android"
         minSdk = 30
         targetSdk = 36
-        versionCode = 18
-        versionName = "1.7.2"
+        versionCode = 19
+        versionName = "1.7.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
